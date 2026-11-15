@@ -11,7 +11,8 @@
     "lint:typed": "npm run lint:typed --workspaces --if-present",
     "lint:root": "eslint .",
     "format": "prettier --write .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "serve:ssr:donate": "node dist/donate/server/server.mjs"
   },
   "workspaces": [
     "projects/*"
@@ -24,24 +25,32 @@
     "@angular/core": "^22.2.0",
     "@angular/forms": "^22.2.0",
     "@angular/platform-browser": "^22.2.0",
+    "@angular/platform-server": "^22.2.0",
     "@angular/router": "^22.2.0",
+    "@angular/ssr": "^22.2.7",
+    "express": "^5.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
+    "@angular/build": "^22.2.7",
     "@angular/cli": "^22.2.7",
     "@angular/compiler-cli": "^22.2.0",
     "@eslint/js": "^10.0.1",
-    "angular-eslint": "^22.6.0",
-    "eslint": "^10.15.0",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.12.0",
+    "angular-eslint": "22.6.0",
+    "eslint": "^10.12.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-prettier": "^5.5.7",
     "globals": "^17.14.0",
     "husky": "^9.1.7",
+    "jsdom": "^30.0.0",
     "lint-staged": "^17.6.1",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
-    "typescript-eslint": "^8.72.2"
+    "typescript-eslint": "8.71.0",
+    "vitest": "^5.0.0"
   }
 }
