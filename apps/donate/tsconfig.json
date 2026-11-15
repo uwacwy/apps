@@ -1,0 +1,8 @@
+/* Used by editor tooling and typed ESLint (projectService); builds use tsconfig.app.json / tsconfig.spec.json. */
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node", "vitest/globals"]
+  },
+  "include": ["src/**/*.ts"]
+}
