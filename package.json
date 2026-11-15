@@ -1,13 +1,21 @@
 {
-  "name": "apps",
+  "name": "@uwacwy/apps",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "lint": "npm run lint --workspaces --if-present",
+    "lint:typed": "npm run lint:typed --workspaces --if-present",
+    "lint:root": "eslint .",
+    "format": "prettier --write .",
+    "prepare": "husky"
   },
+  "workspaces": [
+    "projects/*"
+  ],
   "private": true,
   "packageManager": "npm@11.12.1",
   "dependencies": {
@@ -23,7 +31,17 @@
   "devDependencies": {
     "@angular/cli": "^22.2.7",
     "@angular/compiler-cli": "^22.2.0",
+    "@eslint/js": "^10.0.1",
+    "angular-eslint": "^22.6.0",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-perfectionist": "^5.14.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "globals": "^17.14.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.1",
     "prettier": "^3.8.1",
-    "typescript": "~6.0.2"
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.72.2"
   }
 }
