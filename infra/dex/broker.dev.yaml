@@ -1,0 +1,58 @@
+# Development-only broker IdP. The donate app speaks OIDC only to this Dex
+# instance; every partner directory is a Dex connector.
+# Do NOT use these credentials outside local development.
+issuer: http://dex.localhost:5556/dex
+
+storage:
+  type: postgres
+  config:
+    host: postgres
+    port: 5432
+    database: dex
+    user: dex
+    password: dex
+    ssl:
+      mode: disable
+
+web:
+  http: 0.0.0.0:5556
+
+# Connector CRUD is enabled through DEX_API_CONNECTORS_CRUD=true (compose.yml).
+# The gRPC API must never be exposed publicly; use mTLS in production.
+grpc:
+  addr: 0.0.0.0:5557
+  reflection: true
+
+oauth2:
+  skipApprovalScreen: true
+
+staticClients:
+  - id: donate
+    name: Donate
+    secret: donate-dev-secret
+    redirectURIs:
+      - http://localhost:4200/api/auth/callback
+      - http://localhost:4000/api/auth/callback
+
+# "Local connector": platform administrators for development.
+# Password for every user below is "password".
+enablePasswordDB: true
+staticPasswords:
+  - email: admin@example.org
+    hash: $2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W
+    username: admin
+    userID: 2b6f6a3e-5c1d-4b0e-9f43-6a3d2d7c0a01
+
+# A federated partner directory, simulated by the dex-partner service.
+# From Phase 2 connectors are managed by the app through the gRPC API.
+connectors:
+  - type: oidc
+    id: example-university
+    name: Example University
+    config:
+      issuer: http://partner-idp.localhost:5560/dex
+      clientID: donate-broker
+      clientSecret: partner-dev-secret
+      redirectURI: http://dex.localhost:5556/dex/callback
+      scopes: [openid, profile, email]
+      getUserInfo: true

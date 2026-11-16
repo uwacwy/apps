@@ -5,7 +5,7 @@ import {
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 import fastifyStatic from '@fastify/static';
-import Fastify from 'fastify';
+import Fastify, { type FastifyInstance } from 'fastify';
 import {
   serializerCompiler,
   validatorCompiler,
@@ -13,41 +13,102 @@ import {
 } from 'fastify-type-provider-zod';
 import { join } from 'node:path';
 
+import type { SsrRequestContext } from './shared/ssr-context';
+
 import { apiPlugin } from './api';
+import { loadConfig } from './api/config';
+import { DEFAULT_LOCALE } from './api/orgs/org.service';
+import { seoRoutes } from './api/routes/seo.route';
+import { createServices } from './api/services';
 
 const browserDistFolder = join(
   import.meta.dirname,
   '../browser',
 );
+const config = loadConfig();
 
-const angularApp = new AngularNodeAppEngine();
+const angularApp = new AngularNodeAppEngine({
+  allowedHosts: config.allowedHosts,
+});
 
-function buildApp() {
-  const app = Fastify().withTypeProvider<ZodTypeProvider>();
+const SSR_CACHE_CONTROL =
+  'public, max-age=60, stale-while-revalidate=600';
+
+function buildApp(): FastifyInstance {
+  const app = Fastify({
+    logger: { level: config.production ? 'info' : 'debug' },
+  }).withTypeProvider<ZodTypeProvider>();
 
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
 
-  void app.register(apiPlugin, { prefix: '/api' });
+  // Services are created when the server becomes ready (not at import
+  // time) so build-time tooling can load this module without a database.
+  void app.register(async (root) => {
+    const services = await createServices(config, root.log);
+    root.addHook('onClose', () => services.database.close());
 
-  void app.register(fastifyStatic, {
-    index: false,
-    maxAge: '1y',
-    redirect: false,
-    root: browserDistFolder,
-    wildcard: false,
-  });
+    await root.register(apiPlugin, { prefix: '/api', services });
+    await root.register(seoRoutes, { services });
 
-  // Everything that is not an API route or static file is rendered by Angular.
-  app.setNotFoundHandler(async (request, reply) => {
-    const response = await angularApp.handle(request.raw);
+    await root.register(fastifyStatic, {
+      index: false,
+      maxAge: '1y',
+      redirect: false,
+      root: browserDistFolder,
+      wildcard: false,
+    });
 
-    if (!response) {
-      return reply.code(404).send('Not Found');
+    if (services.publicDir.status !== 'ignored') {
+      // Operator/admin-managed files (DATA_DIR/public) from the site root.
+      // Misses fall through to the not-found handler (Angular SSR).
+      await root.register(fastifyStatic, {
+        // Directory paths (including "/") are pages, not listings.
+        allowedPath: (pathName) => !pathName.endsWith('/'),
+        cacheControl: false,
+        decorateReply: false,
+        dotfiles: 'deny',
+        index: false,
+        redirect: false,
+        root: services.publicDir.path,
+        setHeaders: (reply) => {
+          void reply.header('cache-control', 'public, no-cache');
+        },
+        wildcard: true,
+      });
     }
 
-    reply.hijack();
-    await writeResponseToNodeResponse(response, reply.raw);
+    root.setNotFoundHandler(async (request, reply) => {
+      if (
+        request.method !== 'GET' &&
+        request.method !== 'HEAD'
+      ) {
+        return reply.code(404).send({ message: 'Not Found' });
+      }
+      const brand = await services.brand.get();
+      const context: SsrRequestContext = {
+        brand,
+        getOrgLanding: (slug) =>
+          services.orgs.getLanding(slug, DEFAULT_LOCALE),
+      };
+      const response = await angularApp.handle(
+        request.raw,
+        context,
+      );
+      if (!response) {
+        return reply.code(404).send({ message: 'Not Found' });
+      }
+      if (!response.headers.has('cache-control')) {
+        response.headers.set(
+          'cache-control',
+          response.status === 200
+            ? SSR_CACHE_CONTROL
+            : 'no-cache',
+        );
+      }
+      reply.hijack();
+      await writeResponseToNodeResponse(response, reply.raw);
+    });
   });
 
   return app;
@@ -60,18 +121,17 @@ const app = buildApp();
  * The server listens on the port defined by the `PORT` environment variable, or defaults to 4000.
  */
 if (isMainModule(import.meta.url) || process.env['pm_id']) {
-  const port = Number(process.env['PORT'] ?? 4000);
-  app.listen({ port }).then(
-    () => {
-      console.log(
-        `Node Fastify server listening on http://localhost:${String(port)}`,
-      );
-    },
-    (error: unknown) => {
-      console.error(error);
+  app
+    .listen({ host: '0.0.0.0', port: config.port })
+    .catch((error: unknown) => {
+      app.log.fatal(error);
       process.exit(1);
-    },
-  );
+    });
+  for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+    process.once(signal, () => {
+      void app.close().then(() => process.exit(0));
+    });
+  }
 }
 
 /**

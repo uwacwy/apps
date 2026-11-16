@@ -30,7 +30,13 @@
                 "input": "apps/donate/public"
               }
             ],
-            "styles": ["apps/donate/src/styles.scss"],
+            "styles": [
+              "@fontsource-variable/antonio/index.css",
+              "@fontsource/palanquin/400.css",
+              "@fontsource/palanquin/600.css",
+              "@fontsource/palanquin/700.css",
+              "apps/donate/src/styles.scss"
+            ],
             "server": "apps/donate/src/main.server.ts",
             "outputMode": "server",
             "security": {
@@ -38,7 +44,17 @@
             },
             "ssr": {
               "entry": "apps/donate/src/server.ts"
-            }
+            },
+            "polyfills": ["@angular/localize/init"],
+            "externalDependencies": [
+              "sharp",
+              "pg",
+              "pg-native",
+              "postcss",
+              "sanitize-html",
+              "marked",
+              "@electric-sql/pglite"
+            ]
           },
           "configurations": {
             "production": {
@@ -77,7 +93,11 @@
           "defaultConfiguration": "development"
         },
         "test": {
-          "builder": "@angular/build:unit-test"
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "apps/donate/tsconfig.spec.json",
+            "include": ["**/*.spec.ts"]
+          }
         },
         "lint": {
           "builder": "@angular-eslint/builder:lint",
@@ -86,9 +106,28 @@
               "apps/donate/**/*.ts",
               "apps/donate/**/*.html"
             ],
-            "eslintConfig": "apps/donate/eslint.config.js"
+            "eslintConfig": "apps/donate/eslint.config.mjs"
+          }
+        },
+        "lint:typed": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "apps/donate/**/*.ts",
+              "apps/donate/**/*.html"
+            ],
+            "eslintConfig": "apps/donate/eslint.config.typed.mjs"
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n",
+          "options": {
+            "buildTarget": "donate:build"
           }
         }
+      },
+      "i18n": {
+        "sourceLocale": "en-US"
       }
     }
   }

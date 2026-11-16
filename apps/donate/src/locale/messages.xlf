@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en-US" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="skipToMain" datatype="html">
+        <source> Skip to main content
+</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/app.html</context>
+          <context context-type="linenumber">7,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="footerNavLabel" datatype="html">
+        <source>Site links</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/app.html</context>
+          <context context-type="linenumber">39,40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="footerHomepage" datatype="html">
+        <source> About <x id="INTERPOLATION" equiv-text="{{ brand().name }}"/> </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/app.html</context>
+          <context context-type="linenumber">46,48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="footerPrivacy" datatype="html">
+        <source>Privacy policy</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/app.html</context>
+          <context context-type="linenumber">53,55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="footerTerms" datatype="html">
+        <source>Terms of use</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/app.html</context>
+          <context context-type="linenumber">60,62</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="footerEmail" datatype="html">
+        <source> Email <x id="INTERPOLATION" equiv-text="{{ supportEmail }}"/> </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/app.html</context>
+          <context context-type="linenumber">70,72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="footerPhone" datatype="html">
+        <source> Call <x id="INTERPOLATION" equiv-text="{{ supportPhone }}"/> </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/app.html</context>
+          <context context-type="linenumber">80,82</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="footerLegalWithTaxId" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ legalName }}"/> is a 501(c)(3) nonprofit organization, EIN <x id="INTERPOLATION_1" equiv-text="{{ taxId }}"/>. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/app.html</context>
+          <context context-type="linenumber">90,92</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="enrollComingSoonTitle" datatype="html">
+        <source> Enrollment is coming soon </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/enroll/enroll.ts</context>
+          <context context-type="linenumber">13,15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="enrollComingSoonBody" datatype="html">
+        <source> Online payroll pledges for your organization will open here shortly. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/enroll/enroll.ts</context>
+          <context context-type="linenumber">16,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="enrollBack" datatype="html">
+        <source> Back to your organization&apos;s giving page </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/enroll/enroll.ts</context>
+          <context context-type="linenumber">20,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="enrollPageTitle" datatype="html">
+        <source>Enroll</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/enroll/enroll.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeLead" datatype="html">
+        <source> Give through payroll deduction with your workplace sign-in. Your employer will share a link to its giving page. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/home/home.html</context>
+          <context context-type="linenumber">7,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeHowTitle" datatype="html">
+        <source>How it works</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/home/home.html</context>
+          <context context-type="linenumber">14,16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeStep1" datatype="html">
+        <source> Open the giving link from your employer. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/home/home.html</context>
+          <context context-type="linenumber">17,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeStep2" datatype="html">
+        <source> Sign in with the same account you use at work. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/home/home.html</context>
+          <context context-type="linenumber">20,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeStep3" datatype="html">
+        <source> Choose an amount per pay period and confirm your pledge. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/home/home.html</context>
+          <context context-type="linenumber">23,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notFoundTitle" datatype="html">
+        <source>Page not found</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/not-found/not-found.ts</context>
+          <context context-type="linenumber">12,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notFoundBody" datatype="html">
+        <source> We couldn&apos;t find that page. If you followed a link from your employer, check that it is complete or contact your HR team. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/not-found/not-found.ts</context>
+          <context context-type="linenumber">14,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notFoundHome" datatype="html">
+        <source>Go to the home page</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/not-found/not-found.ts</context>
+          <context context-type="linenumber">19,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notFoundPageTitle" datatype="html">
+        <source>Page not found</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/not-found/not-found.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLandingEyebrow" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ brand().name }}"/> workplace giving </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/org-landing/org-landing.html</context>
+          <context context-type="linenumber">22,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLandingCta" datatype="html">
+        <source> Give through payroll </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/org-landing/org-landing.html</context>
+          <context context-type="linenumber">30,32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLandingTitle" datatype="html">
+        <source><x id="orgName" equiv-text="manifest.name"/> employee giving</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/org-landing/org-landing.ts</context>
+          <context context-type="linenumber">49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLandingDescription" datatype="html">
+        <source><x id="orgName" equiv-text="manifest.name"/> employees can give to <x id="brandName" equiv-text="brand.name"/> through payroll deduction using their workplace sign-in.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/org-landing/org-landing.ts</context>
+          <context context-type="linenumber">53</context>
+        </context-group>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

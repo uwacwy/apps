@@ -1,0 +1,47 @@
+@if (landing(); as landing) {
+  <article aria-labelledby="org-title">
+    <header class="org-hero">
+      <div class="container org-hero__inner">
+        @if (logo(); as logo) {
+          <picture class="org-hero__logo">
+            <source [srcset]="logo.webp" type="image/webp" />
+            <img
+              [alt]="logo.alt"
+              [height]="logo.height"
+              [ngSrc]="logo.src"
+              [width]="logo.width"
+              priority
+            />
+          </picture>
+        }
+        <div>
+          <p
+            class="org-hero__eyebrow"
+            i18n="@@orgLandingEyebrow"
+          >
+            {{ brand().name }} workplace giving
+          </p>
+          <h1 id="org-title">{{ landing.manifest.name }}</h1>
+          <a
+            class="button button--accent"
+            [routerLink]="['/', landing.manifest.slug, 'enroll']"
+            i18n="@@orgLandingCta"
+          >
+            Give through payroll
+          </a>
+        </div>
+      </div>
+    </header>
+
+    @if (landing.appealHtml) {
+      <div class="container">
+        <div
+          class="prose org-appeal"
+          [innerHTML]="landing.appealHtml"
+        ></div>
+      </div>
+    }
+  </article>
+} @else {
+  <app-not-found />
+}

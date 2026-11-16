@@ -20,6 +20,13 @@ export default defineConfig(
         tsconfigRootDir: process.cwd(),
       },
     },
+    rules: {
+      // Angular components/services are decorated classes.
+      '@typescript-eslint/no-extraneous-class': [
+        'error',
+        { allowWithDecorator: true },
+      ],
+    },
   },
   prettierRecommended,
 );

@@ -1,0 +1,91 @@
+name: donate
+
+# Local development stack. Infrastructure starts by default:
+#   docker compose up -d
+# The containerised app is opt-in:
+#   docker compose --profile app up -d --build
+#
+# Hostnames ending in .localhost resolve to 127.0.0.1 in browsers and, via
+# network aliases, to the right container inside the compose network, so the
+# same OIDC issuer URLs work from both sides.
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: donate
+      POSTGRES_PASSWORD: donate
+      POSTGRES_DB: donate
+    ports:
+      - '${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U donate -d donate']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  dex:
+    image: ghcr.io/dexidp/dex:v2.44.0
+    command: ['dex', 'serve', '/etc/dex/config.yaml']
+    environment:
+      DEX_API_CONNECTORS_CRUD: 'true'
+    ports:
+      - '5556:5556'
+      - '127.0.0.1:5557:5557'
+    volumes:
+      - ./infra/dex/broker.dev.yaml:/etc/dex/config.yaml:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      dex-partner:
+        condition: service_started
+    networks:
+      default:
+        aliases: [dex.localhost]
+
+  dex-partner:
+    image: ghcr.io/dexidp/dex:v2.44.0
+    command: ['dex', 'serve', '/etc/dex/config.yaml']
+    ports:
+      - '5560:5560'
+    volumes:
+      - ./infra/dex/partner.dev.yaml:/etc/dex/config.yaml:ro
+    networks:
+      default:
+        aliases: [partner-idp.localhost]
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - '1025:1025'
+      - '8025:8025'
+
+  app:
+    profiles: [app]
+    build:
+      context: .
+      dockerfile: apps/donate/Dockerfile
+    environment:
+      PORT: 4000
+      DATA_DIR: /data
+      DATABASE_URL: postgres://donate:donate@postgres:5432/donate
+      DB_MIGRATE_ON_BOOT: 'true'
+      NG_ALLOWED_HOSTS: localhost
+      ADMIN_DEV_TOKEN: ${ADMIN_DEV_TOKEN:-}
+      OIDC_ISSUER: http://dex.localhost:5556/dex
+      DEX_GRPC_ADDR: dex:5557
+      SMTP_URL: smtp://mailpit:1025
+    ports:
+      - '4000:4000'
+    volumes:
+      - app-data:/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+  app-data:

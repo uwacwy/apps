@@ -1,0 +1,31 @@
+# Development-only stand-in for a partner organization's directory
+# ("Example University"). Uses the Dex local connector.
+# Password for every user below is "password".
+issuer: http://partner-idp.localhost:5560/dex
+
+storage:
+  type: memory
+
+web:
+  http: 0.0.0.0:5560
+
+oauth2:
+  skipApprovalScreen: true
+
+staticClients:
+  - id: donate-broker
+    name: United Way giving portal
+    secret: partner-dev-secret
+    redirectURIs:
+      - http://dex.localhost:5556/dex/callback
+
+enablePasswordDB: true
+staticPasswords:
+  - email: jane.doe@example.edu
+    hash: $2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W
+    username: jane.doe
+    userID: 9a1f0c62-3d0b-4b8e-8d0e-1d4c1b2f0e11
+  - email: john.smith@example.edu
+    hash: $2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W
+    username: john.smith
+    userID: 4c7e2d9b-8a6f-4f1e-b3a2-5e9d7c1a2b33

@@ -1,36 +1,107 @@
-import type { ApiError } from '@donate/shared/api';
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 
-import { routes } from './routes';
+import {
+  type ApiError,
+  apiErrorSchema,
+} from '@donate/shared/api';
+import { hasZodFastifySchemaValidationErrors } from 'fastify-type-provider-zod';
 
-export const apiPlugin: FastifyPluginAsyncZod = async (app) => {
-  app.setNotFoundHandler((request, reply) => {
-    const body: ApiError = {
-      error: 'Not Found',
-      message: `Route ${request.method} ${request.url} not found`,
-      statusCode: 404,
-    };
-    return reply.code(404).send(body);
+import type { Services } from './services';
+
+import { HttpError } from './http-error';
+import { adminOrgRoutes } from './routes/admin/orgs.route';
+import { healthRoute } from './routes/health/health.route';
+import { brandRoute } from './routes/public/brand.route';
+import { publicOrgRoutes } from './routes/public/orgs.route';
+
+export interface ApiOptions {
+  services: Services;
+}
+
+function errorName(statusCode: number): string {
+  switch (statusCode) {
+    case 400:
+      return 'Bad Request';
+    case 401:
+      return 'Unauthorized';
+    case 403:
+      return 'Forbidden';
+    case 404:
+      return 'Not Found';
+    case 409:
+      return 'Conflict';
+    case 413:
+      return 'Payload Too Large';
+    case 415:
+      return 'Unsupported Media Type';
+    case 503:
+      return 'Service Unavailable';
+    default:
+      return statusCode >= 500
+        ? 'Internal Server Error'
+        : 'Error';
+  }
+}
+
+export const apiPlugin: FastifyPluginAsyncZod<
+  ApiOptions
+> = async (app, { services }) => {
+  const notFound = (method: string, url: string): ApiError => ({
+    error: 'Not Found',
+    message: `Route ${method} ${url} not found`,
+    statusCode: 404,
   });
 
-  app.setErrorHandler((error, _request, reply) => {
-    const statusCode =
-      error instanceof Error && 'statusCode' in error
+  app.setNotFoundHandler((request, reply) =>
+    reply.code(404).send(notFound(request.method, request.url)),
+  );
+
+  app.setErrorHandler((error, request, reply) => {
+    const raw =
+      typeof error === 'object' &&
+      error !== null &&
+      'statusCode' in error
         ? Number(error.statusCode)
         : 500;
-    const body: ApiError = {
-      error:
-        statusCode >= 500
-          ? 'Internal Server Error'
-          : 'Bad Request',
-      message:
-        statusCode >= 500
-          ? 'Unexpected error'
-          : (error as Error).message,
+    const statusCode = raw >= 400 && raw < 600 ? raw : 500;
+    // HttpError messages are written for clients; other 5xx are hidden.
+    const expected = error instanceof HttpError;
+    if (statusCode >= 500 && !expected) {
+      request.log.error(error);
+    }
+    const message =
+      statusCode >= 500 && !expected
+        ? 'Unexpected error'
+        : hasZodFastifySchemaValidationErrors(error)
+          ? error.validation
+              .map((v) =>
+                `${error.validationContext ?? ''}${v.instancePath} ${v.message ?? ''}`.trim(),
+              )
+              .join('; ')
+          : error instanceof Error
+            ? error.message
+            : 'Request failed';
+    const body: ApiError = apiErrorSchema.parse({
+      error: errorName(statusCode),
+      message,
       statusCode,
-    };
+    });
     return reply.code(statusCode).send(body);
   });
 
-  await app.register(routes);
+  await app.register(healthRoute, { services });
+  await app.register(brandRoute, { services });
+  await app.register(publicOrgRoutes, {
+    prefix: '/orgs',
+    services,
+  });
+  await app.register(adminOrgRoutes, {
+    prefix: '/admin/orgs',
+    services,
+  });
+
+  // Ensures unknown /api/* paths never fall through to static files/SSR.
+  app.all('/*', (request, reply) =>
+    reply.code(404).send(notFound(request.method, request.url)),
+  );
 };

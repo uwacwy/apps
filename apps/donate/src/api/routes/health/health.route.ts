@@ -2,18 +2,30 @@ import type { FastifyPluginCallbackZod } from 'fastify-type-provider-zod';
 
 import { healthResponseSchema } from '@donate/shared/api';
 
-export const healthRoute: FastifyPluginCallbackZod = (
-  app,
-  _options,
-  done,
-) => {
+import type { ApiOptions } from '../../index';
+
+export const healthRoute: FastifyPluginCallbackZod<
+  ApiOptions
+> = (app, { services }, done) => {
   app.get(
     '/health',
     { schema: { response: { 200: healthResponseSchema } } },
-    () => ({
-      status: 'ok' as const,
-      timestamp: new Date().toISOString(),
-    }),
+    async () => {
+      const database = await services.database.ping();
+      return {
+        checks: {
+          database,
+          publicDir:
+            services.publicDir.status === 'ignored'
+              ? ('ignored' as const)
+              : ('served' as const),
+        },
+        status: database
+          ? ('ok' as const)
+          : ('degraded' as const),
+        timestamp: new Date().toISOString(),
+      };
+    },
   );
   done();
 };

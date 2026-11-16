@@ -3,6 +3,7 @@ import angular from 'angular-eslint';
 import perfectionist from 'eslint-plugin-perfectionist';
 import prettierRecommended from 'eslint-plugin-prettier/recommended';
 import { defineConfig } from 'eslint/config';
+import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 // Non-typed (fast) config: safe to run in the editor on every save.
@@ -13,11 +14,15 @@ export default defineConfig(
       '**/.angular/**',
       '**/coverage/**',
       '**/node_modules/**',
+      '**/test-results/**',
+      '**/playwright-report/**',
     ],
   },
   {
     extends: [eslint.configs.recommended],
     files: ['**/*.{js,mjs,cjs}'],
+    // JavaScript files here are Node tooling (configs and scripts).
+    languageOptions: { globals: globals.node },
   },
   {
     extends: [
