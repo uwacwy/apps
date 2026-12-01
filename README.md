@@ -1,5 +1,12 @@
 # Apps
 
+| Project                           | Description                                                               |
+| --------------------------------- | ------------------------------------------------------------------------- |
+| [donate](./apps/donate/README.md) | White-label workplace-giving portal with federated (Dex) employee sign-in |
+
+Local services (Postgres, Dex, Mailpit) are defined in `compose.yml`;
+see [infra/dex](./infra/dex/README.md).
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
 
 ## Development server

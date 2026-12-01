@@ -34,6 +34,7 @@ export const seoRoutes: FastifyPluginCallback<{
           'User-agent: *',
           'Disallow: /admin',
           'Disallow: /api/',
+          'Disallow: /auth/',
           'Disallow: /*/enroll',
           `Sitemap: ${base}/sitemap.xml`,
           '',

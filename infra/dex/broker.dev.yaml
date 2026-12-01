@@ -16,6 +16,12 @@ storage:
 
 web:
   http: 0.0.0.0:5556
+  # The SPA calls the token endpoint directly (public client + PKCE).
+  allowedOrigins:
+    - http://localhost:4200
+    - http://localhost:4000
+    # Playwright (apps/donate/playwright.config.mjs)
+    - http://localhost:4300
 
 # Connector CRUD is enabled through DEX_API_CONNECTORS_CRUD=true (compose.yml).
 # The gRPC API must never be exposed publicly; use mTLS in production.
@@ -27,12 +33,17 @@ oauth2:
   skipApprovalScreen: true
 
 staticClients:
+  # Public client: the browser holds no secret and uses PKCE. Tokens are
+  # kept inside the @axa-fr/oidc-client service worker.
   - id: donate
     name: Donate
-    secret: donate-dev-secret
+    public: true
     redirectURIs:
-      - http://localhost:4200/api/auth/callback
-      - http://localhost:4000/api/auth/callback
+      - http://localhost:4200/auth/callback
+      - http://localhost:4200/auth/silent-callback
+      - http://localhost:4000/auth/callback
+      - http://localhost:4000/auth/silent-callback
+      - http://localhost:4300/auth/callback
 
 # "Local connector": platform administrators for development.
 # Password for every user below is "password".
@@ -43,16 +54,6 @@ staticPasswords:
     username: admin
     userID: 2b6f6a3e-5c1d-4b0e-9f43-6a3d2d7c0a01
 
-# A federated partner directory, simulated by the dex-partner service.
-# From Phase 2 connectors are managed by the app through the gRPC API.
-connectors:
-  - type: oidc
-    id: example-university
-    name: Example University
-    config:
-      issuer: http://partner-idp.localhost:5560/dex
-      clientID: donate-broker
-      clientSecret: partner-dev-secret
-      redirectURI: http://dex.localhost:5556/dex/callback
-      scopes: [openid, profile, email]
-      getUserInfo: true
+# Partner directories (e.g. example-university -> dex-partner) are NOT
+# declared here: static connectors cannot be changed through the gRPC API.
+# The donate app creates them per organization (`npm run db:seed` in dev).

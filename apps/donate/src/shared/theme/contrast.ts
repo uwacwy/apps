@@ -63,11 +63,15 @@ export const REQUIRED_CONTRAST_PAIRS: readonly (readonly [
   string,
 ])[] = [
   ['--color-text', '--color-surface'],
-  ['--color-text', '--color-surface-alt'],
+  ['--color-on-surface-alt', '--color-surface-alt'],
   ['--color-on-primary', '--color-primary'],
-  ['--color-primary', '--color-surface'],
+  ['--color-on-primary', '--color-primary-strong'],
   ['--color-link', '--color-surface'],
   ['--color-on-accent', '--color-accent'],
+  ['--color-on-accent', '--color-accent-strong'],
+  ['--color-on-danger', '--color-danger'],
+  ['--color-on-danger', '--color-danger-strong'],
+  ['--color-danger', '--color-surface'],
 ];
 
 export const AA_NORMAL_TEXT = 4.5;

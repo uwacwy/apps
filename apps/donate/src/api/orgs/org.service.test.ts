@@ -1,3 +1,4 @@
+import { DEFAULT_THEME } from '@donate/shared/theme';
 import { PGlite } from '@electric-sql/pglite';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
@@ -31,6 +32,7 @@ describe('OrgService', () => {
   let client: PGlite;
   let publicDir: string;
   let orgs: OrgService;
+  let baseTheme: Record<string, string> = { ...DEFAULT_THEME };
 
   beforeAll(async () => {
     client = new PGlite();
@@ -39,6 +41,7 @@ describe('OrgService', () => {
     publicDir = await mkdtemp(join(tmpdir(), 'donate-public-'));
     // PGlite and node-postgres share drizzle's Postgres query builder.
     orgs = createOrgService({
+      baseTheme: () => Promise.resolve(baseTheme),
       db: db as unknown as Database,
       publicDir,
     });
@@ -47,6 +50,28 @@ describe('OrgService', () => {
   afterAll(async () => {
     await client.close();
     await rm(publicDir, { force: true, recursive: true });
+  });
+
+  it('validates org colours against the platform theme', async () => {
+    await orgs.create(
+      { name: 'Base Theme Org', slug: 'base-theme' },
+      'test',
+    );
+    const css = ':root { --color-text: #111111; }';
+    baseTheme = {
+      ...DEFAULT_THEME,
+      '--color-surface': '#000000',
+    };
+    try {
+      await expect(
+        orgs.putStyles('base-theme', css, 'test'),
+      ).rejects.toMatchObject({ statusCode: 400 });
+    } finally {
+      baseTheme = { ...DEFAULT_THEME };
+    }
+    await expect(
+      orgs.putStyles('base-theme', css, 'test'),
+    ).resolves.toMatchObject({ slug: 'base-theme' });
   });
 
   it('creates organizations as drafts with unique slugs', async () => {
@@ -116,8 +141,23 @@ describe('OrgService', () => {
     expect(manifest?.assets.logo).toMatchObject({
       alt: 'University of Wyoming',
       height: 40,
+      includesName: false,
       width: 120,
     });
+
+    const org = await orgs.update(
+      'uwyo',
+      { logoIncludesName: true },
+      'test',
+    );
+    expect(org.logoIncludesName).toBe(true);
+    const named = await orgs.getPublishedManifest('uwyo');
+    expect(named?.assets.logo?.includesName).toBe(true);
+    await orgs.update(
+      'uwyo',
+      { logoIncludesName: false },
+      'test',
+    );
     expect(manifest?.assets.styles).toMatch(
       /^\/orgs\/uwyo\/styles\.css\?v=/,
     );
@@ -129,6 +169,35 @@ describe('OrgService', () => {
       logo: null,
       styles: null,
     });
+  });
+
+  it('inlines SVG logos on the landing page only', async () => {
+    await orgs.putLogo(
+      'uwyo',
+      Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 10"><path id="p" fill="currentColor" d="M0 0h30v10H0z"/></svg>',
+      ),
+      'University of Wyoming',
+      'test',
+    );
+    const landing = await orgs.getLanding('uwyo', 'en-US');
+    expect(landing?.logoSvg).toMatch(/^<svg[^>]*id="org-logo"/);
+    expect(landing?.logoSvg).toContain('id="org-logo-p"');
+
+    const png = await sharp({
+      create: {
+        background: '#ffffff',
+        channels: 3,
+        height: 10,
+        width: 30,
+      },
+    })
+      .png()
+      .toBuffer();
+    await orgs.putLogo('uwyo', png, 'UW', 'test');
+    const raster = await orgs.getLanding('uwyo', 'en-US');
+    expect(raster?.logoSvg).toBeNull();
+    await orgs.deleteLogo('uwyo', 'test');
   });
 
   it('requires alt text for logos', async () => {

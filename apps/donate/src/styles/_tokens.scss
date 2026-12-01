@@ -3,11 +3,16 @@
 // Organizations override these from DATA_DIR/public/orgs/<slug>/styles.css.
 :root {
   --color-accent: #ffba00;
+  --color-accent-strong: #e0a100;
   --color-border: #646567;
+  --color-danger: #b3261e;
+  --color-danger-strong: #8c1d18;
   --color-focus: #21296b;
   --color-link: #0044b5;
   --color-on-accent: #221e1f;
+  --color-on-danger: #ffffff;
   --color-on-primary: #ffffff;
+  --color-on-surface-alt: #221e1f;
   --color-primary: #0044b5;
   --color-primary-strong: #21296b;
   --color-surface: #ffffff;

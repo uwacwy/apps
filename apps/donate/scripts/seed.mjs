@@ -132,6 +132,25 @@ async function seedOrg() {
     { 'content-type': 'text/css' },
   );
 
+  // Employees sign in through the partner Dex in compose.yml.
+  await send('PUT', `/${slug}/idp`, {
+    clientSecret: 'partner-dev-secret',
+    displayName: 'ExampleU Login',
+    settings: {
+      clientId: 'donate-broker',
+      issuer:
+        process.env.SEED_PARTNER_ISSUER ??
+        'http://partner-idp.localhost:5560/dex',
+    },
+    type: 'oidc',
+  });
+  console.log(`Configured workplace sign-in for "${slug}"`);
+
+  await send('POST', `/${slug}/admins/invites`, {
+    email: 'jane.doe@example.edu',
+  });
+  console.log('Invited jane.doe@example.edu as an org admin');
+
   await send('PATCH', `/${slug}`, { status: 'published' });
   console.log(`Published ${baseUrl}/${slug}`);
 }

@@ -2,6 +2,20 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="en-US" datatype="plaintext" original="ng2.template">
     <body>
+      <trans-unit id="apiErrorNetwork" datatype="html">
+        <source>We couldn&apos;t reach the server. Check your connection and try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/api/api-error.ts</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="apiErrorGeneric" datatype="html">
+        <source>Something went wrong. Try again in a moment.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/api/api-error.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="skipToMain" datatype="html">
         <source> Skip to main content
 </source>
@@ -59,32 +73,2431 @@
           <context context-type="linenumber">90,92</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="enrollComingSoonTitle" datatype="html">
-        <source> Enrollment is coming soon </source>
+      <trans-unit id="orgStatusArchived" datatype="html">
+        <source>Archived</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">apps/donate/src/app/features/enroll/enroll.ts</context>
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admin-page.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgStatusDraft" datatype="html">
+        <source>Draft</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admin-page.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgStatusPublished" datatype="html">
+        <source>Published</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admin-page.ts</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminNavLabel" datatype="html">
+        <source>Administration</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admin-shell.ts</context>
+          <context context-type="linenumber">27,28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminNavOrgs" datatype="html">
+        <source>Organizations</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admin-shell.ts</context>
+          <context context-type="linenumber">38,40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminNavPlatformAdmins" datatype="html">
+        <source>Platform administrators</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admin-shell.ts</context>
+          <context context-type="linenumber">48,50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminNavBrand" datatype="html">
+        <source>Site branding</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admin-shell.ts</context>
+          <context context-type="linenumber">58,60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminNavPlatformTheme" datatype="html">
+        <source>Site colors</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admin-shell.ts</context>
+          <context context-type="linenumber">67,69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignedInAs" datatype="html">
+        <source>Signed in as <x id="INTERPOLATION" equiv-text="{{ userLabel() }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admin-shell.ts</context>
+          <context context-type="linenumber">75,76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignOut" datatype="html">
+        <source> Sign out </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admin-shell.ts</context>
+          <context context-type="linenumber">83,84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsLoading" datatype="html">
+        <source> Loading administrators… </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">48,50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsMembersCaption" datatype="html">
+        <source> Administrators </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">55,57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsName" datatype="html">
+        <source>Name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">59,60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsEmail" datatype="html">
+        <source>Email</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">60,61</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">115,116</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsSince" datatype="html">
+        <source>Since</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">61,62</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsActions" datatype="html">
+        <source>Actions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">66,68</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">121,123</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsRemoveConfirm" datatype="html">
+        <source>Remove</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">82</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsRemoveMessage" datatype="html">
+        <source>They will lose administrator access immediately.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">83,84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsRemove" datatype="html">
+        <source>Remove</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">91,92</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsNone" datatype="html">
+        <source> No one has signed in as an administrator yet. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">101,102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsInvitesCaption" datatype="html">
+        <source> Pending invitations </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">111,113</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsInvited" datatype="html">
+        <source>Invited</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">116,117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsRevoke" datatype="html">
+        <source>Cancel invitation</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">140,141</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsInviteHeading" datatype="html">
+        <source>Invite an administrator</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">154,155</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsInviteIntro" datatype="html">
+        <source> They get access the first time they sign in with this email address. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">156,159</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsInviteEmail" datatype="html">
+        <source>Email address</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">166,168</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsInviteSubmit" datatype="html">
+        <source> Send invitation </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">189,191</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsEmailRequired" datatype="html">
+        <source>Enter an email address.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">207</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsEmailInvalid" datatype="html">
+        <source>Enter an email address like name@example.org.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">210</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsInviteSaved" datatype="html">
+        <source>Invitation saved for <x id="email" equiv-text="address"/>.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">225</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsRemoved" datatype="html">
+        <source>Administrator removed.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">255</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsThisPerson" datatype="html">
+        <source>this person</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">261</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsRemoveTitle" datatype="html">
+        <source>Remove <x id="name" equiv-text="who"/> as an administrator?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">262</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminsRevoked" datatype="html">
+        <source>Invitation for <x id="email" equiv-text="address"/> cancelled.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/admins-list.ts</context>
+          <context context-type="linenumber">271</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgAdminsHeading" datatype="html">
+        <source>Administrators</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/org-admins.ts</context>
+          <context context-type="linenumber">12,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgAdminsIntro" datatype="html">
+        <source> Administrators can edit this organization&apos;s giving page, logo, colors and workplace sign-in. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/org-admins.ts</context>
+          <context context-type="linenumber">14,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgAdminsTitle" datatype="html">
+        <source>Administrators – <x id="orgName" equiv-text="this.ctx.current().name"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/org-admins.ts</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="platformAdminsHeading" datatype="html">
+        <source> Platform administrators </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/platform-admins.ts</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="platformAdminsIntro" datatype="html">
+        <source> Platform administrators manage every organization and the site&apos;s branding. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/platform-admins.ts</context>
+          <context context-type="linenumber">15,18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="platformAdminsTitle" datatype="html">
+        <source>Platform administrators</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/admins/platform-admins.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandHeading" datatype="html">
+        <source>Site branding</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.html</context>
+          <context context-type="linenumber">2,3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandIntro" datatype="html">
+        <source> These details appear across the portal, in search results and in emails. Each partner organization&apos;s page adds its own name, logo and colors. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.html</context>
+          <context context-type="linenumber">4,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandLoading" datatype="html">
+        <source>Loading branding…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.html</context>
+          <context context-type="linenumber">10,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandLockedNotice" datatype="html">
+        <source> Some fields are set by the server&apos;s environment variables and can only be changed there. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.html</context>
+          <context context-type="linenumber">16,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandLockedHint" datatype="html">
+        <source>Set by the server&apos;s environment.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.html</context>
+          <context context-type="linenumber">38,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandSave" datatype="html">
+        <source> Save branding </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.html</context>
+          <context context-type="linenumber">117,118</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandNameHint" datatype="html">
+        <source>Shown in the header, page titles and emails.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandNameLabel" datatype="html">
+        <source>Organization name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandShortNameHint" datatype="html">
+        <source>Used where space is limited, such as the browser tab.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">80</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandShortNameLabel" datatype="html">
+        <source>Short name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">82</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandLegalNameLabel" datatype="html">
+        <source>Legal name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">88</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandTaxIdHint" datatype="html">
+        <source>Your EIN, shown so donors can claim deductions.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">93</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandTaxIdLabel" datatype="html">
+        <source>Tax ID</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandIdentityLegend" datatype="html">
+        <source>Identity</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">100</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandSiteUrlHint" datatype="html">
+        <source>This portal&apos;s public address, used for links in search results.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">105</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandSiteUrlLabel" datatype="html">
+        <source>Portal address</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">107</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandHomepageLabel" datatype="html">
+        <source>Main website</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">113</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandPrivacyLabel" datatype="html">
+        <source>Privacy policy</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">119</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandTermsLabel" datatype="html">
+        <source>Terms of use</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">125</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandLinksLegend" datatype="html">
+        <source>Links</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">130</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandSupportEmailLabel" datatype="html">
+        <source>Support email</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">137</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandSupportPhoneLabel" datatype="html">
+        <source>Support phone</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">144</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandContactLegend" datatype="html">
+        <source>Contact</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">149</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandSeoTitleHint" datatype="html">
+        <source>Title of the home page in search results.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">154</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandSeoTitleLabel" datatype="html">
+        <source>Search title</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">156</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandSeoDescriptionHint" datatype="html">
+        <source>One or two sentences shown under the title in search results.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">161</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandSeoDescriptionLabel" datatype="html">
+        <source>Search description</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">163</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandFooterHint" datatype="html">
+        <source>Markdown shown at the bottom of every page.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">168</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandFooterLabel" datatype="html">
+        <source>Footer text</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">170</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandSearchLegend" datatype="html">
+        <source>Search and footer</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">175</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandLockedReason" datatype="html">
+        <source>Set by the server&apos;s environment.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">226</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandNameRequired" datatype="html">
+        <source>Enter the organization&apos;s name.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">232</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandNameLong" datatype="html">
+        <source>The name must be 200 characters or fewer.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">235</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandUrlInvalid" datatype="html">
+        <source>Enter a full address that starts with https://.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">239</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandEmailInvalid" datatype="html">
+        <source>Enter an email address like help@example.org.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">243</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandFooterLong" datatype="html">
+        <source>The footer must be 5000 characters or fewer.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">246</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandSaved" datatype="html">
+        <source>Site branding saved.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">278</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="brandTitle" datatype="html">
+        <source>Site branding</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/brand-settings.ts</context>
+          <context context-type="linenumber">311</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="platformThemeHeading" datatype="html">
+        <source>Site colors</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/platform-theme.ts</context>
+          <context context-type="linenumber">22,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="platformThemeIntro" datatype="html">
+        <source> Choose the colors used across the portal. Partner organizations start from these colors and may override them on their own pages. Every text and background combination must reach a contrast ratio of at least 4.5:1 so the site stays readable for everyone. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/platform-theme.ts</context>
+          <context context-type="linenumber">24,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="platformThemeOrgNotice" datatype="html">
+        <source> Organization colors were checked against the site colors when they were saved. After changing these colors, review partner pages that set their own colors. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/platform-theme.ts</context>
+          <context context-type="linenumber">31,36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="platformThemeLoading" datatype="html">
+        <source> Loading colors… </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/platform-theme.ts</context>
+          <context context-type="linenumber">38,40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="platformThemeResetMessage" datatype="html">
+        <source>The site will use the built-in default colors.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/platform-theme.ts</context>
+          <context context-type="linenumber">44,45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="platformThemeTitle" datatype="html">
+        <source>Site colors</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/brand/platform-theme.ts</context>
+          <context context-type="linenumber">68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentHeading" datatype="html">
+        <source>Page content</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.html</context>
+          <context context-type="linenumber">1,2</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentIntro" datatype="html">
+        <source> This text appears on your organization&apos;s giving page and in search results. Each language has its own content.
+</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.html</context>
+          <context context-type="linenumber">3,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentLocaleLabel" datatype="html">
+        <source>Language</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.html</context>
+          <context context-type="linenumber">17,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentLocaleHint" datatype="html">
+        <source> A language tag such as &quot;en-US&quot; (English) or &quot;es-US&quot; (Spanish). Currently editing: <x id="INTERPOLATION" equiv-text="{{ locale() }}"/>. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.html</context>
+          <context context-type="linenumber">24,27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentLocaleSwitch" datatype="html">
+        <source> Edit this language </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.html</context>
+          <context context-type="linenumber">53,57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentLoading" datatype="html">
+        <source> Loading content… </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.html</context>
+          <context context-type="linenumber">59,61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentNew" datatype="html">
+        <source> There is no <x id="INTERPOLATION" equiv-text="{{ locale() }}"/> content yet. Saving creates it. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.html</context>
+          <context context-type="linenumber">66,69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentAppealLabel" datatype="html">
+        <source>Appeal</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.html</context>
+          <context context-type="linenumber">76,79</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentAppealHint" datatype="html">
+        <source> Why employees should give. Use Markdown: &quot;## Heading&quot;, &quot;**bold**&quot;, &quot;- list item&quot;, &quot;[link text](https://…)&quot;. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.html</context>
+          <context context-type="linenumber">83,86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentPreview" datatype="html">
+        <source> Preview appeal </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.html</context>
+          <context context-type="linenumber">106,108</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentPreviewHeading" datatype="html">
+        <source> Preview </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.html</context>
+          <context context-type="linenumber">118,120</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentSignInLabel" datatype="html">
+        <source>Sign-in button text (optional)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.html</context>
+          <context context-type="linenumber">129,132</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentSignInLabelHint" datatype="html">
+        <source> For example &quot;Login with WyoOne&quot;. Leave empty to use &quot;Sign in with&quot; and your sign-in name. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.html</context>
+          <context context-type="linenumber">136,139</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentSeoLegend" datatype="html">
+        <source> Search engines </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.html</context>
+          <context context-type="linenumber">155,157</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentSeoTitleLabel" datatype="html">
+        <source>Page title (optional)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.html</context>
+          <context context-type="linenumber">162,165</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentSeoTitleHint" datatype="html">
+        <source> Leave empty to use &quot;<x id="INTERPOLATION" equiv-text="{{ ctx.current().name }}"/> employee giving&quot;. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.html</context>
+          <context context-type="linenumber">169,171</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentSeoDescriptionLabel" datatype="html">
+        <source>Description (optional)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.html</context>
+          <context context-type="linenumber">190,193</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentSeoDescriptionHint" datatype="html">
+        <source> Shown under the title in search results. Up to 300 characters. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.html</context>
+          <context context-type="linenumber">197,200</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentSave" datatype="html">
+        <source> Save page content </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.html</context>
+          <context context-type="linenumber">222,224</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentAppealLong" datatype="html">
+        <source>The appeal must be 20,000 characters or fewer.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.ts</context>
+          <context context-type="linenumber">79</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentSeoTitleLong" datatype="html">
+        <source>The search title must be 120 characters or fewer.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.ts</context>
+          <context context-type="linenumber">82</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentSeoDescriptionLong" datatype="html">
+        <source>The search description must be 300 characters or fewer.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.ts</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentSignInLabelLong" datatype="html">
+        <source>The button text must be 60 characters or fewer.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.ts</context>
+          <context context-type="linenumber">88</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentSaved" datatype="html">
+        <source>Page content saved.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.ts</context>
+          <context context-type="linenumber">112</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentLocaleRequired" datatype="html">
+        <source>Enter a language tag.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.ts</context>
+          <context context-type="linenumber">144</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentLocalePattern" datatype="html">
+        <source>Use a language tag such as &quot;en-US&quot; or &quot;es&quot;.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.ts</context>
+          <context context-type="linenumber">147</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgContentTitle" datatype="html">
+        <source>Page content – <x id="orgName" equiv-text="this.ctx.current().name"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-content.ts</context>
+          <context context-type="linenumber">160</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgCreateHeading" datatype="html">
+        <source>Add an organization</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-create.ts</context>
+          <context context-type="linenumber">43,44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgCreateNameLabel" datatype="html">
+        <source>Organization name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-create.ts</context>
+          <context context-type="linenumber">51,53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgCreateSlugLabel" datatype="html">
+        <source>Web address</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-create.ts</context>
+          <context context-type="linenumber">72,75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgCreateSlugHint" datatype="html">
+        <source> Employees visit this address, for example &quot;/uwyo&quot;. Use lowercase letters, numbers and hyphens. It can&apos;t be changed later. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-create.ts</context>
+          <context context-type="linenumber">79,82</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgCreateSubmit" datatype="html">
+        <source> Create organization </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-create.ts</context>
+          <context context-type="linenumber">106,108</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgCreateNameRequired" datatype="html">
+        <source>Enter the organization&apos;s name.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-create.ts</context>
+          <context context-type="linenumber">117</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-details.ts</context>
+          <context context-type="linenumber">123</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgCreateNameShort" datatype="html">
+        <source>The name must be at least 2 characters.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-create.ts</context>
+          <context context-type="linenumber">120</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-details.ts</context>
+          <context context-type="linenumber">126</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgCreateNameLong" datatype="html">
+        <source>The name must be 200 characters or fewer.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-create.ts</context>
+          <context context-type="linenumber">123</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-details.ts</context>
+          <context context-type="linenumber">129</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgCreateSlugRequired" datatype="html">
+        <source>Enter a web address.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-create.ts</context>
+          <context context-type="linenumber">126</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgCreateSlugPattern" datatype="html">
+        <source>Use 1 to 63 lowercase letters, numbers or hyphens, starting with a letter or number.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-create.ts</context>
+          <context context-type="linenumber">129</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgCreateSlugReserved" datatype="html">
+        <source>This address is reserved. Choose another.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-create.ts</context>
+          <context context-type="linenumber">135</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgCreateTitle" datatype="html">
+        <source>Add an organization</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-create.ts</context>
+          <context context-type="linenumber">178</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgStatusArchivedHint" datatype="html">
+        <source>Hidden; employees can no longer sign in.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-details.ts</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgStatusDraftHint" datatype="html">
+        <source>Not visible to the public yet.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-details.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgStatusPublishedHint" datatype="html">
+        <source>The giving page is public and can be found by search engines.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-details.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgDetailsHeading" datatype="html">
+        <source>Details</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-details.ts</context>
+          <context context-type="linenumber">45,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgDetailsPublicPage" datatype="html">
+        <source>Giving page:</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-details.ts</context>
+          <context context-type="linenumber">47,48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgDetailsNameLabel" datatype="html">
+        <source>Organization name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-details.ts</context>
+          <context context-type="linenumber">57,59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgDetailsStatusLegend" datatype="html">
+        <source>Status</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-details.ts</context>
+          <context context-type="linenumber">74,75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgDetailsStatusLabel" datatype="html">
+        <source>Status:</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-details.ts</context>
+          <context context-type="linenumber">93,94</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgDetailsSave" datatype="html">
+        <source> Save details </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-details.ts</context>
+          <context context-type="linenumber">105,107</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgDetailsSaved" datatype="html">
+        <source>Details saved.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-details.ts</context>
+          <context context-type="linenumber">150</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgDetailsTitle" datatype="html">
+        <source>Details – <x id="orgName" equiv-text="this.org().name"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-details.ts</context>
+          <context context-type="linenumber">182</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgIdpHeading" datatype="html">
+        <source>Workplace sign-in</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">1,2</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgIdpIntro" datatype="html">
+        <source> Connect your organization&apos;s identity provider (for example Microsoft Entra ID, Okta or Google Workspace) so employees can sign in with their work accounts. Any provider that supports OpenID Connect works.
+</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">3,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgIdpLoading" datatype="html">
+        <source> Loading sign-in settings… </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">11,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgIdpRegisterHeading" datatype="html">
+        <source> Step 1: register this site with your provider </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">18,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgIdpRegisterIntro" datatype="html">
+        <source> Create a web application (confidential client) in your identity provider and add this redirect URL: </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">21,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgIdpCopy" datatype="html">
+        <source> Copy redirect URL </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">33,35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgIdpSettingsHeading" datatype="html">
+        <source> Step 2: enter your provider&apos;s details </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">40,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpDisplayNameLabel" datatype="html">
+        <source>Provider name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">49,52</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpDisplayNameHint" datatype="html">
+        <source> Shown to employees, for example &quot;Sign in with UW Login&quot;. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">56,58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpIssuerLabel" datatype="html">
+        <source>Issuer URL</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">77,80</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpIssuerHint" datatype="html">
+        <source> The address your provider publishes its OpenID configuration under, without &quot;/.well-known/openid-configuration&quot;. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">84,87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpTest" datatype="html">
+        <source> Test connection </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">111,112</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpTesting" datatype="html">
+        <source>Testing the connection…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">116,117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpTestOk" datatype="html">
+        <source>✓ Connection works.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">121,122</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpTestFailed" datatype="html">
+        <source>✗ Connection failed.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">125,127</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpClientIdLabel" datatype="html">
+        <source>Client ID</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">139,141</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpSecretLabel" datatype="html">
+        <source>Client secret</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">161,163</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpSecretKeepHint" datatype="html">
+        <source> A secret is saved. Leave this blank to keep it. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">169,171</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpSecretHint" datatype="html">
+        <source> Stored encrypted and never shown again. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">177,179</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpAdvanced" datatype="html">
+        <source>Advanced settings</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">197,198</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpScopesLabel" datatype="html">
+        <source>Scopes</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">203,206</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpScopesHint" datatype="html">
+        <source> Separated by spaces. Usually &quot;openid profile email&quot;. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">210,212</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpClaimsLegend" datatype="html">
+        <source>Claim names</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">228,229</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpClaimsHint" datatype="html">
+        <source> Leave blank to use the standard OpenID Connect claims. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">230,232</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpUserIdKeyLabel" datatype="html">
+        <source>User ID claim</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">237,239</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpUserNameKeyLabel" datatype="html">
+        <source>Name claim</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">257,259</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpClaimEmailLabel" datatype="html">
+        <source>Email claim</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">277,279</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpClaimGroupsLabel" datatype="html">
+        <source>Groups claim</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">297,299</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpClaimUsernameLabel" datatype="html">
+        <source>Employee number claim</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">317,320</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpClaimUsernameHint" datatype="html">
+        <source> Optional. For example &quot;employeeNumber&quot;, to help payroll match pledges to employees. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">324,326</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpGetUserInfo" datatype="html">
+        <source>Fetch extra profile details from the provider&apos;s user info endpoint</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">349,352</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpSkipEmailVerified" datatype="html">
+        <source>Trust email addresses even if the provider doesn&apos;t mark them as verified (needed for some Microsoft tenants)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">359,362</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpSave" datatype="html">
+        <source> Save sign-in settings </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">373,374</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpRemoveConfirm" datatype="html">
+        <source>Remove sign-in</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">380,381</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpRemoveMessage" datatype="html">
+        <source>Employees won&apos;t be able to sign in until you set it up again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">382,383</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpRemoveTitle" datatype="html">
+        <source>Remove workplace sign-in?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">384,385</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpRemove" datatype="html">
+        <source>Remove workplace sign-in</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.html</context>
+          <context context-type="linenumber">389,390</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpDisplayNameRequired" datatype="html">
+        <source>Enter a name for the sign-in button.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.ts</context>
+          <context context-type="linenumber">108</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpDisplayNameLong" datatype="html">
+        <source>The name must be 80 characters or fewer.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.ts</context>
+          <context context-type="linenumber">111</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpIssuerRequired" datatype="html">
+        <source>Enter the issuer URL.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.ts</context>
+          <context context-type="linenumber">114</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpIssuerInvalid" datatype="html">
+        <source>Enter a URL that starts with https://.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.ts</context>
+          <context context-type="linenumber">117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpClientIdRequired" datatype="html">
+        <source>Enter the client ID.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.ts</context>
+          <context context-type="linenumber">120</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpClientIdLong" datatype="html">
+        <source>The client ID must be 500 characters or fewer.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.ts</context>
+          <context context-type="linenumber">123</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpSecretRequired" datatype="html">
+        <source>Enter the client secret.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.ts</context>
+          <context context-type="linenumber">129</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpSecretLong" datatype="html">
+        <source>The client secret must be 2000 characters or fewer.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.ts</context>
+          <context context-type="linenumber">134</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpScopesRequired" datatype="html">
+        <source>Enter at least the openid scope.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.ts</context>
+          <context context-type="linenumber">137</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpScopesInvalid" datatype="html">
+        <source>Separate scopes with spaces; quotes and backslashes aren&apos;t allowed.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.ts</context>
+          <context context-type="linenumber">140</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpClaimInvalid" datatype="html">
+        <source>Enter a claim name using letters, numbers, _, :, . or -.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.ts</context>
+          <context context-type="linenumber">142</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpSaved" datatype="html">
+        <source>Sign-in settings saved. Employees can now sign in with <x id="displayName" equiv-text="idp.displayName"/>.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.ts</context>
+          <context context-type="linenumber">190</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgIdpTitle" datatype="html">
+        <source>Workplace sign-in – <x id="orgName" equiv-text="this.ctx.current().name"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.ts</context>
+          <context context-type="linenumber">228</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpCopied" datatype="html">
+        <source>Redirect URL copied to the clipboard.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.ts</context>
+          <context context-type="linenumber">236</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpCopyFailed" datatype="html">
+        <source>Couldn&apos;t copy. Select the URL and copy it manually.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.ts</context>
+          <context context-type="linenumber">240</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="idpRemoved" datatype="html">
+        <source>Workplace sign-in removed.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-idp.ts</context>
+          <context context-type="linenumber">251</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgListHeading" datatype="html">
+        <source>Organizations</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-list.ts</context>
+          <context context-type="linenumber">13,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgListAdd" datatype="html">
+        <source>Add an organization</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-list.ts</context>
+          <context context-type="linenumber">20,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgListLoading" datatype="html">
+        <source> Loading organizations… </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-list.ts</context>
+          <context context-type="linenumber">26,28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgListCaption" datatype="html">
+        <source> Organizations you manage </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-list.ts</context>
+          <context context-type="linenumber">39,40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgListName" datatype="html">
+        <source>Name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-list.ts</context>
+          <context context-type="linenumber">43,44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgListAddress" datatype="html">
+        <source> Web address </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-list.ts</context>
+          <context context-type="linenumber">45,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgListStatus" datatype="html">
+        <source>Status</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-list.ts</context>
+          <context context-type="linenumber">47,49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgListEmpty" datatype="html">
+        <source> There are no organizations yet. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-list.ts</context>
+          <context context-type="linenumber">66,68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgListTitle" datatype="html">
+        <source>Organizations</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-list.ts</context>
+          <context context-type="linenumber">81</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoHeading" datatype="html">
+        <source>Logo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">52,53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoIntro" datatype="html">
+        <source> Your logo appears at the top of your giving page. Upload an SVG, PNG, JPEG, GIF or WebP image up to 5 MB. SVG stays sharp at every size; other images are resized automatically. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">54,58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoCurrentAlt" datatype="html">
+        <source>Alternative text:</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">71,73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoRemoveConfirm" datatype="html">
+        <source>Remove logo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">77,78</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoRemoveMessage" datatype="html">
+        <source>The giving page will show your organization&apos;s name instead.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">79,80</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoRemoveTitle" datatype="html">
+        <source>Remove the logo?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">81,82</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoRemove" datatype="html">
+        <source>Remove logo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">85,86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoDisplayHeading" datatype="html">
+        <source>Display</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">88,89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoIncludesNameLabel" datatype="html">
+        <source>The logo includes our organization&apos;s name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">98,100</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoIncludesNameHint" datatype="html">
+        <source> Hides the name heading on your giving page so it isn&apos;t shown twice. Screen readers still announce it. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">106,108</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoDisplaySave" datatype="html">
+        <source> Save display setting </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">116,117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoNone" datatype="html">
+        <source>No logo has been uploaded.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">121,125</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoUploadHeading" datatype="html">
+        <source>Upload a new logo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">125,126</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoFileLabel" datatype="html">
+        <source>Logo image</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">133,135</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoAltLabel" datatype="html">
+        <source>Alternative text</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">154,157</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoAltHint" datatype="html">
+        <source> Describe the logo for people who can&apos;t see it, usually your organization&apos;s name, for example &quot;University of Wyoming&quot;. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">161,163</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoUpload" datatype="html">
+        <source> Upload logo </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">185,187</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoFileRequired" datatype="html">
+        <source>Choose an image to upload.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">210</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoFileType" datatype="html">
+        <source>The logo must be an SVG, PNG, JPEG, GIF or WebP image.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">216</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoFileSize" datatype="html">
+        <source>The logo must be 5 MB or smaller.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">222</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoAltRequired" datatype="html">
+        <source>Enter alternative text for the logo.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">228</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoAltLong" datatype="html">
+        <source>Alternative text must be 250 characters or fewer.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">231</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoUploaded" datatype="html">
+        <source>Logo uploaded.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">252</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoTitle" datatype="html">
+        <source>Logo – <x id="orgName" equiv-text="this.ctx.current().name"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">284</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoRemoved" datatype="html">
+        <source>Logo removed.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">307</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgLogoDisplaySaved" datatype="html">
+        <source>Display setting saved.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-logo.ts</context>
+          <context context-type="linenumber">326</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="breadcrumbLabel" datatype="html">
+        <source>Breadcrumb</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-shell.ts</context>
+          <context context-type="linenumber">20,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="breadcrumbOrgs" datatype="html">
+        <source>Organizations</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-shell.ts</context>
+          <context context-type="linenumber">26,28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgShellErrorHeading" datatype="html">
+        <source> Organization unavailable </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-shell.ts</context>
+          <context context-type="linenumber">36,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgShellEyebrow" datatype="html">
+        <source> Organization settings </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-shell.ts</context>
+          <context context-type="linenumber">41,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgShellNavLabel" datatype="html">
+        <source>Organization settings</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-shell.ts</context>
+          <context context-type="linenumber">46,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgShellLoading" datatype="html">
+        <source> Loading organization… </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-shell.ts</context>
+          <context context-type="linenumber">67,69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgNavDetails" datatype="html">
+        <source>Details</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-shell.ts</context>
+          <context context-type="linenumber">76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgNavContent" datatype="html">
+        <source>Page content</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-shell.ts</context>
+          <context context-type="linenumber">78</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgNavLogo" datatype="html">
+        <source>Logo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-shell.ts</context>
+          <context context-type="linenumber">81</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgNavTheme" datatype="html">
+        <source>Colors</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-shell.ts</context>
+          <context context-type="linenumber">82</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgNavSignIn" datatype="html">
+        <source>Workplace sign-in</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-shell.ts</context>
+          <context context-type="linenumber">84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgNavAdmins" datatype="html">
+        <source>Administrators</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-shell.ts</context>
+          <context context-type="linenumber">88</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgThemeHeading" datatype="html">
+        <source>Colors</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-theme.ts</context>
+          <context context-type="linenumber">23,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgThemeIntro" datatype="html">
+        <source> Choose colors for your giving page. Every text and background combination must reach a contrast ratio of at least 4.5:1 so the page stays readable for everyone. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-theme.ts</context>
+          <context context-type="linenumber">25,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgThemeInherit" datatype="html">
+        <source> Colors you leave at their default follow the site colors. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-theme.ts</context>
+          <context context-type="linenumber">30,33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgThemeLoading" datatype="html">
+        <source> Loading colors… </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-theme.ts</context>
+          <context context-type="linenumber">35,37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgThemeResetMessage" datatype="html">
+        <source>Your giving page will use the site colors.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-theme.ts</context>
+          <context context-type="linenumber">41,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="orgThemeTitle" datatype="html">
+        <source>Colors – <x id="orgName" equiv-text="this.ctx.current().name"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/orgs/org-theme.ts</context>
+          <context context-type="linenumber">73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignInHeading" datatype="html">
+        <source>Administrator sign-in</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/sign-in/admin-sign-in.html</context>
+          <context context-type="linenumber">2,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignInExpired" datatype="html">
+        <source> Your session has ended. Sign in again to continue. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/sign-in/admin-sign-in.html</context>
+          <context context-type="linenumber">7,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignInChecking" datatype="html">
+        <source> Checking whether you&apos;re signed in… </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/sign-in/admin-sign-in.html</context>
+          <context context-type="linenumber">14,16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignInNoAccess" datatype="html">
+        <source> You&apos;re signed in as <x id="INTERPOLATION" equiv-text="{{ me()?.user?.email ?? me()?.user?.name }}"/>, but this account doesn&apos;t manage any organizations. Ask an administrator to invite this email address, then sign in again. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/sign-in/admin-sign-in.html</context>
+          <context context-type="linenumber">20,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignInUnavailable" datatype="html">
+        <source> We couldn&apos;t load your account. Try again in a moment. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/sign-in/admin-sign-in.html</context>
+          <context context-type="linenumber">28,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignInAlready" datatype="html">
+        <source> You&apos;re already signed in. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/sign-in/admin-sign-in.html</context>
+          <context context-type="linenumber">32,35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignInContinue" datatype="html">
+        <source> Continue to administration </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/sign-in/admin-sign-in.html</context>
+          <context context-type="linenumber">42,44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignInSignOut" datatype="html">
+        <source> Sign out </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/sign-in/admin-sign-in.html</context>
+          <context context-type="linenumber">51,53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignInStaffHeading" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ brand().shortName }}"/> staff </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/sign-in/admin-sign-in.html</context>
+          <context context-type="linenumber">58,60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignInStaffBody" datatype="html">
+        <source> Sign in with your <x id="INTERPOLATION" equiv-text="{{ brand().shortName }}"/> account to manage partner organizations and site settings. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/sign-in/admin-sign-in.html</context>
+          <context context-type="linenumber">61,63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignInStaffButton" datatype="html">
+        <source> Staff sign-in </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/sign-in/admin-sign-in.html</context>
+          <context context-type="linenumber">70,72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignInOrgHeading" datatype="html">
+        <source> Partner organization administrators </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/sign-in/admin-sign-in.html</context>
+          <context context-type="linenumber">79,81</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignInOrgBody" datatype="html">
+        <source> Sign in with your workplace account to manage your organization&apos;s giving page. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/sign-in/admin-sign-in.html</context>
+          <context context-type="linenumber">82,85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignInOrgLabel" datatype="html">
+        <source>Organization web address</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/sign-in/admin-sign-in.html</context>
+          <context context-type="linenumber">92,95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignInOrgHint" datatype="html">
+        <source> The part after <x id="INTERPOLATION" equiv-text="{{ origin() }}"/>, for example &quot;uwyo&quot;. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/sign-in/admin-sign-in.html</context>
+          <context context-type="linenumber">99,101</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignInOrgButton" datatype="html">
+        <source> Continue to workplace sign-in </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/sign-in/admin-sign-in.html</context>
+          <context context-type="linenumber">123,125</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignInOrgRequired" datatype="html">
+        <source>Enter your organization&apos;s web address.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/sign-in/admin-sign-in.ts</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignInOrgPattern" datatype="html">
+        <source>Enter the address of your organization&apos;s giving page, for example &quot;uwyo&quot;.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/sign-in/admin-sign-in.ts</context>
+          <context context-type="linenumber">65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignInTitle" datatype="html">
+        <source>Administrator sign-in</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/sign-in/admin-sign-in.ts</context>
+          <context context-type="linenumber">117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminSignInOrgNotFound" datatype="html">
+        <source>We couldn&apos;t find workplace sign-in for that address. Check the address or contact your administrator.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/sign-in/admin-sign-in.ts</context>
+          <context context-type="linenumber">151</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="colorEditorDefault" datatype="html">
+        <source>Default:</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/color-editor.ts</context>
+          <context context-type="linenumber">108,109</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="fieldErrorPrefix" datatype="html">
+        <source>Error:</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/color-editor.ts</context>
+          <context context-type="linenumber">114,116</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/ui/field-errors.ts</context>
           <context context-type="linenumber">13,15</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="enrollComingSoonBody" datatype="html">
-        <source> Online payroll pledges for your organization will open here shortly. </source>
+      <trans-unit id="themeEditorHexInvalid" datatype="html">
+        <source>Enter a hex color such as #0044b5.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/color-editor.ts</context>
+          <context context-type="linenumber">117,121</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="colorEditorDarken" datatype="html">
+        <source>Darken <x id="INTERPOLATION" equiv-text="{{ label() }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/color-editor.ts</context>
+          <context context-type="linenumber">144,146</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="colorEditorLighten" datatype="html">
+        <source>Lighten <x id="INTERPOLATION" equiv-text="{{ label() }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/color-editor.ts</context>
+          <context context-type="linenumber">162,164</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeEditorPicker" datatype="html">
+        <source><x id="colorName" equiv-text="this.label()"/> color picker</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/color-editor.ts</context>
+          <context context-type="linenumber">197</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeAccent" datatype="html">
+        <source>Accent</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeAccentStrong" datatype="html">
+        <source>Accent (hover)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeBorder" datatype="html">
+        <source>Borders</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeDanger" datatype="html">
+        <source>Danger</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeDangerStrong" datatype="html">
+        <source>Danger (hover)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeFocus" datatype="html">
+        <source>Focus outline</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeLink" datatype="html">
+        <source>Links</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeOnAccent" datatype="html">
+        <source>Text on accent</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeOnDanger" datatype="html">
+        <source>Text on danger</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeOnPrimary" datatype="html">
+        <source>Text on primary</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeOnSurfaceAlt" datatype="html">
+        <source>Text on alternate</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themePrimary" datatype="html">
+        <source>Primary</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themePrimaryStrong" datatype="html">
+        <source>Primary (hover)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeSurface" datatype="html">
+        <source>Background</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeSurfaceAlt" datatype="html">
+        <source>Alternate background</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeText" datatype="html">
+        <source>Text</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeTextMuted" datatype="html">
+        <source>Secondary text</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeButtonBackground" datatype="html">
+        <source>Background</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeButtonText" datatype="html">
+        <source>Text</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeButtonHover" datatype="html">
+        <source>Background (hover)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeButtonPrimary" datatype="html">
+        <source>Primary</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeButtonDanger" datatype="html">
+        <source>Danger</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeButtonAccent" datatype="html">
+        <source>Accent</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">93</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeGroupPage" datatype="html">
+        <source>Page</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">110</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeGroupAlternate" datatype="html">
+        <source>Alternate background</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">122</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeEditorErrorHeading" datatype="html">
+        <source> There is a problem </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">203,205</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeEditorButtonsCaption" datatype="html">
+        <source> Buttons </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">236,237</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeEditorContrastCaption" datatype="html">
+        <source> Contrast checks (minimum 4.5:1) </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">284,286</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeEditorContrastPair" datatype="html">
+        <source> Combination </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">289,291</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeEditorContrastSample" datatype="html">
+        <source> Sample </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">292,294</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeEditorContrastRatio" datatype="html">
+        <source> Ratio </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">295,297</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeEditorContrastResult" datatype="html">
+        <source> Result </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">298,300</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeEditorPass" datatype="html">
+        <source>✓ Passes</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">321,322</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeEditorFail" datatype="html">
+        <source>✗ Fails</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">326,328</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeEditorSave" datatype="html">
+        <source> Save colors </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">342,344</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeEditorResetConfirm" datatype="html">
+        <source>Reset colors</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">347,348</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeEditorResetTitle" datatype="html">
+        <source>Reset to the default colors?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">349,350</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeEditorReset" datatype="html">
+        <source>Reset to defaults</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">355,357</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeEditorResetDone" datatype="html">
+        <source>Colors reset to the defaults.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">430</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeEditorSaved" datatype="html">
+        <source>Colors saved.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">455</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeEditorInvalidSummary" datatype="html">
+        <source>Some colors are not valid hex values. Fix the highlighted fields.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">483</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeEditorContrastSummary" datatype="html">
+        <source>Some color combinations don&apos;t have enough contrast. Check the table below.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-editor.ts</context>
+          <context context-type="linenumber">486</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themePreviewCaption" datatype="html">
+        <source> Preview </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-preview.ts</context>
+          <context context-type="linenumber">134,136</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themePreviewHint" datatype="html">
+        <source> A sample page drawn with these colors. Invalid colors show their inherited value. The contrast table lists every text and background combination. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-preview.ts</context>
+          <context context-type="linenumber">137,140</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themePreviewHeading" datatype="html">
+        <source>Give where you work</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-preview.ts</context>
+          <context context-type="linenumber">145,147</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themePreviewHeroText" datatype="html">
+        <source>Text on the alternate background.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-preview.ts</context>
+          <context context-type="linenumber">148,151</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themePreviewText" datatype="html">
+        <source>Body text with <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;link&quot;&gt;"/>a link<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> in it.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-preview.ts</context>
+          <context context-type="linenumber">153,154</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themePreviewMuted" datatype="html">
+        <source>Secondary text, such as hints.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-preview.ts</context>
+          <context context-type="linenumber">158,160</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themePreviewPrimary" datatype="html">
+        <source>Primary</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-preview.ts</context>
+          <context context-type="linenumber">162,164</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themePreviewPrimaryHover" datatype="html">
+        <source>Primary (hover)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-preview.ts</context>
+          <context context-type="linenumber">167,170</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themePreviewDanger" datatype="html">
+        <source>Danger</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-preview.ts</context>
+          <context context-type="linenumber">174,176</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themePreviewDangerHover" datatype="html">
+        <source>Danger (hover)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-preview.ts</context>
+          <context context-type="linenumber">179,182</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themePreviewAccent" datatype="html">
+        <source>Accent</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-preview.ts</context>
+          <context context-type="linenumber">186,188</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themePreviewAccentHover" datatype="html">
+        <source>Accent (hover)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-preview.ts</context>
+          <context context-type="linenumber">191,194</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themePreviewFocus" datatype="html">
+        <source>Focused field</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-preview.ts</context>
+          <context context-type="linenumber">198,200</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themePreviewError" datatype="html">
+        <source>Error: enter an amount.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/admin/theme/theme-preview.ts</context>
+          <context context-type="linenumber">202,204</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="authCallbackFailedTitle" datatype="html">
+        <source> We couldn&apos;t sign you in </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/auth/callback.ts</context>
+          <context context-type="linenumber">20,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="authCallbackFailedBody" datatype="html">
+        <source> The sign-in did not complete. It may have expired or been cancelled. Return to the page you started from and try again. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/auth/callback.ts</context>
+          <context context-type="linenumber">23,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="authCallbackHome" datatype="html">
+        <source> Go to the home page </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/auth/callback.ts</context>
+          <context context-type="linenumber">29,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="authCallbackTitle" datatype="html">
+        <source>Signing you in…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/auth/callback.ts</context>
+          <context context-type="linenumber">33,34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="authCallbackStatus" datatype="html">
+        <source> Please wait while we finish signing you in. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/auth/callback.ts</context>
+          <context context-type="linenumber">35,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="authCallbackPageTitle" datatype="html">
+        <source>Signing in</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/auth/callback.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="enrollHeading" datatype="html">
+        <source>Give through payroll</source>
         <context-group purpose="location">
           <context context-type="sourcefile">apps/donate/src/app/features/enroll/enroll.ts</context>
-          <context context-type="linenumber">16,19</context>
+          <context context-type="linenumber">30,32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="enrollCheckingSession" datatype="html">
+        <source> Checking your sign-in… </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/enroll/enroll.ts</context>
+          <context context-type="linenumber">35,37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="enrollExpired" datatype="html">
+        <source> Your session has ended. Sign in again to continue. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/enroll/enroll.ts</context>
+          <context context-type="linenumber">45,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="enrollSignInIntro" datatype="html">
+        <source> Sign in with your work account so we can confirm you work at your organization. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/enroll/enroll.ts</context>
+          <context context-type="linenumber">50,52</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="enrollLoadingSignIn" datatype="html">
+        <source> Loading… </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/enroll/enroll.ts</context>
+          <context context-type="linenumber">59,61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="enrollSignedInAs" datatype="html">
+        <source>Signed in as</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/enroll/enroll.ts</context>
+          <context context-type="linenumber">70,72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="enrollComingSoonBody" datatype="html">
+        <source> Online payroll pledges for <x id="INTERPOLATION" equiv-text="{{ session.org.name }}"/> will open here shortly. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/enroll/enroll.ts</context>
+          <context context-type="linenumber">81,84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="enrollLoadingSession" datatype="html">
+        <source> Confirming your organization… </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/enroll/enroll.ts</context>
+          <context context-type="linenumber">86,88</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="enrollWrongOrg" datatype="html">
+        <source> You&apos;re signed in with an account that doesn&apos;t belong to this organization. Sign out, then sign in with your work account. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/enroll/enroll.ts</context>
+          <context context-type="linenumber">94,96</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="enrollSignOut" datatype="html">
+        <source> Sign out </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/enroll/enroll.ts</context>
+          <context context-type="linenumber">110,111</context>
         </context-group>
       </trans-unit>
       <trans-unit id="enrollBack" datatype="html">
         <source> Back to your organization&apos;s giving page </source>
         <context-group purpose="location">
           <context context-type="sourcefile">apps/donate/src/app/features/enroll/enroll.ts</context>
-          <context context-type="linenumber">20,22</context>
+          <context context-type="linenumber">118,120</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="enrollNoSignIn" datatype="html">
+        <source>Online sign-in isn&apos;t available for this organization yet.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/enroll/enroll.ts</context>
+          <context context-type="linenumber">155</context>
         </context-group>
       </trans-unit>
       <trans-unit id="enrollPageTitle" datatype="html">
         <source>Enroll</source>
         <context-group purpose="location">
           <context context-type="sourcefile">apps/donate/src/app/features/enroll/enroll.ts</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">170</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="employeeSignInFailed" datatype="html">
+        <source> We couldn&apos;t start sign-in. Check your connection and try again. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/enroll/sign-in-button.ts</context>
+          <context context-type="linenumber">46,50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="employeeSignInDefault" datatype="html">
+        <source>Sign in with <x id="providerName" equiv-text="signIn.displayName"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/features/enroll/sign-in-button.ts</context>
+          <context context-type="linenumber">85</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeLead" datatype="html">
@@ -150,32 +2563,46 @@
           <context context-type="linenumber">30</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="orgLandingEyebrow" datatype="html">
-        <source> <x id="INTERPOLATION" equiv-text="{{ brand().name }}"/> workplace giving </source>
+      <trans-unit id="orgLandingCtaIntro" datatype="html">
+        <source> Give through payroll deduction. Sign in with your work account to get started. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">apps/donate/src/app/features/org-landing/org-landing.html</context>
-          <context context-type="linenumber">22,24</context>
+          <context context-type="linenumber">45,47</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="orgLandingCta" datatype="html">
-        <source> Give through payroll </source>
+      <trans-unit id="orgLandingNoSignIn" datatype="html">
+        <source> Online sign-in isn&apos;t available for this organization yet. Contact your HR or giving campaign coordinator to give through payroll. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">apps/donate/src/app/features/org-landing/org-landing.html</context>
-          <context context-type="linenumber">30,32</context>
+          <context context-type="linenumber">57,59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="orgLandingTitle" datatype="html">
         <source><x id="orgName" equiv-text="manifest.name"/> employee giving</source>
         <context-group purpose="location">
           <context context-type="sourcefile">apps/donate/src/app/features/org-landing/org-landing.ts</context>
-          <context context-type="linenumber">49</context>
+          <context context-type="linenumber">65</context>
         </context-group>
       </trans-unit>
       <trans-unit id="orgLandingDescription" datatype="html">
         <source><x id="orgName" equiv-text="manifest.name"/> employees can give to <x id="brandName" equiv-text="brand.name"/> through payroll deduction using their workplace sign-in.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">apps/donate/src/app/features/org-landing/org-landing.ts</context>
-          <context context-type="linenumber">53</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="confirmCancel" datatype="html">
+        <source> Cancel </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/ui/confirm-button.ts</context>
+          <context context-type="linenumber">57,58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="errorSummaryTitle" datatype="html">
+        <source> There is a problem </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">apps/donate/src/app/ui/error-summary.ts</context>
+          <context context-type="linenumber">35,37</context>
         </context-group>
       </trans-unit>
     </body>

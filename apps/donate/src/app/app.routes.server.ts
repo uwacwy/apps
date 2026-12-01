@@ -8,5 +8,11 @@ import { RenderMode, type ServerRoute } from '@angular/ssr';
  * a CDN gets prerender-like performance while pages stay crawlable.
  */
 export const serverRoutes: ServerRoute[] = [
+  // Signed-in pages depend on the browser's session; render them only
+  // in the browser (the server sends the application shell).
+  { path: 'admin/**', renderMode: RenderMode.Client },
+  { path: 'admin', renderMode: RenderMode.Client },
+  { path: 'auth/**', renderMode: RenderMode.Client },
+  { path: ':slug/enroll', renderMode: RenderMode.Client },
   { path: '**', renderMode: RenderMode.Server },
 ];

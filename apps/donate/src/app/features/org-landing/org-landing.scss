@@ -1,6 +1,6 @@
 .org-hero {
   background: var(--color-surface-alt);
-  color: var(--color-text);
+  color: var(--color-on-surface-alt);
   margin-bottom: var(--space-5);
   padding-block: var(--space-5);
 }
@@ -12,12 +12,33 @@
   gap: var(--space-4);
 }
 
+$logo-block-size: 6rem;
+
+// SVG logos often have no intrinsic size, so `width: auto` alone
+// collapses them to zero in the flex row. A definite height lets
+// the width follow the width/height attribute aspect ratio.
 .org-hero__logo img {
-  background: var(--color-surface);
+  // background: var(--color-surface);
+  block-size: $logo-block-size;
   border-radius: var(--radius);
-  max-height: 8rem;
+  inline-size: auto;
+  max-inline-size: calc(100vw - 2 * var(--space-4));
+  object-fit: contain;
   padding: var(--space-2);
-  width: auto;
+}
+
+// Inline SVG logos draw `currentColor` in the hero's text color
+// (`--color-on-surface-alt`, inherited from `.org-hero`), a pair
+// the theme editor checks for contrast.
+.org-hero__logo--inline {
+  // background: var(--color-surface);
+  block-size: $logo-block-size;
+  border-radius: var(--radius);
+  // Keeps any positioned SVG content inside the logo box.
+  contain: paint;
+  max-inline-size: calc(100vw - 2 * var(--space-4));
+  overflow: hidden;
+  // padding: var(--space-2);
 }
 
 .org-hero__eyebrow {

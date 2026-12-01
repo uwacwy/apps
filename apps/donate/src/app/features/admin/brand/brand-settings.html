@@ -1,0 +1,123 @@
+<div class="page">
+  <h1 i18n="@@brandHeading">Site branding</h1>
+  <p i18n="@@brandIntro">
+    These details appear across the portal, in search results and
+    in emails. Each partner organization's page adds its own
+    name, logo and colors.
+  </p>
+
+  @if (settings.isLoading() && !settings.hasValue()) {
+    <p role="status" i18n="@@brandLoading">Loading branding…</p>
+  } @else if (loadError(); as error) {
+    <p class="field__error" role="alert">{{ error }}</p>
+  } @else {
+    @if (locked().size) {
+      <p class="notice" i18n="@@brandLockedNotice">
+        Some fields are set by the server's environment variables
+        and can only be changed there.
+      </p>
+    }
+    <app-error-summary [form]="brandForm" />
+    <form [formRoot]="brandForm">
+      @for (group of groups; track group.legend) {
+        <fieldset>
+          <legend>{{ group.legend }}</legend>
+          @for (def of group.fields; track def.key) {
+            @let id = 'brand-' + def.key;
+            @let field = brandForm[def.key];
+            @let isLocked = locked().has(def.path);
+            <div class="field">
+              <label class="field__label" [for]="id">{{
+                def.label
+              }}</label>
+              @if (def.hint || isLocked) {
+                <p class="field__hint" [id]="id + '-hint'">
+                  {{ def.hint }}
+                  @if (isLocked) {
+                    <strong i18n="@@brandLockedHint"
+                      >Set by the server's environment.</strong
+                    >
+                  }
+                </p>
+              }
+              <app-field-errors [field]="field" [for]="id" />
+              @switch (def.type) {
+                @case ('textarea') {
+                  <textarea
+                    class="field__control field__control--prose"
+                    rows="4"
+                    [appFieldA11y]="field"
+                    [fieldId]="id"
+                    [formField]="field"
+                    [hasHint]="!!def.hint || isLocked"
+                    [id]="id"
+                  ></textarea>
+                }
+                @case ('url') {
+                  <input
+                    class="field__control"
+                    inputmode="url"
+                    spellcheck="false"
+                    type="url"
+                    [appFieldA11y]="field"
+                    [fieldId]="id"
+                    [formField]="field"
+                    [hasHint]="!!def.hint || isLocked"
+                    [id]="id"
+                  />
+                }
+                @case ('email') {
+                  <input
+                    autocomplete="off"
+                    class="field__control"
+                    spellcheck="false"
+                    type="email"
+                    [appFieldA11y]="field"
+                    [fieldId]="id"
+                    [formField]="field"
+                    [hasHint]="!!def.hint || isLocked"
+                    [id]="id"
+                  />
+                }
+                @case ('tel') {
+                  <input
+                    autocomplete="off"
+                    class="field__control field__control--short"
+                    type="tel"
+                    [appFieldA11y]="field"
+                    [fieldId]="id"
+                    [formField]="field"
+                    [hasHint]="!!def.hint || isLocked"
+                    [id]="id"
+                  />
+                }
+                @default {
+                  <input
+                    class="field__control"
+                    type="text"
+                    [appFieldA11y]="field"
+                    [fieldId]="id"
+                    [formField]="field"
+                    [hasHint]="!!def.hint || isLocked"
+                    [id]="id"
+                  />
+                }
+              }
+            </div>
+          }
+        </fieldset>
+      }
+      <div class="actions">
+        <button
+          class="button"
+          type="submit"
+          [disabled]="brandForm().submitting()"
+          i18n="@@brandSave"
+        >
+          Save branding
+        </button>
+      </div>
+    </form>
+  }
+  <p class="status-message" role="status">{{ status() }}</p>
+</div>

@@ -1,5 +1,6 @@
 import { sql } from 'drizzle-orm';
 import {
+  boolean,
   index,
   integer,
   jsonb,
@@ -8,6 +9,7 @@ import {
   primaryKey,
   text,
   timestamp,
+  unique,
   uniqueIndex,
   uuid,
 } from 'drizzle-orm/pg-core';
@@ -33,6 +35,10 @@ export const organizations = pgTable(
   {
     id: uuid('id').primaryKey().defaultRandom(),
     logoAlt: text('logo_alt'),
+    /** The logo spells out the name, so the page heading is hidden. */
+    logoIncludesName: boolean('logo_includes_name')
+      .notNull()
+      .default(false),
     name: text('name').notNull(),
     slug: text('slug').notNull(),
     status: orgStatus('status').notNull().default('draft'),
@@ -57,6 +63,7 @@ export const orgContent = pgTable(
       }),
     seoDescription: text('seo_description'),
     seoTitle: text('seo_title'),
+    signInLabel: text('sign_in_label'),
     ...timestamps,
   },
   (t) => [primaryKey({ columns: [t.orgId, t.locale] })],
@@ -116,7 +123,71 @@ export const adminMemberships = pgTable(
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
   },
-  (t) => [index('admin_memberships_user_idx').on(t.userId)],
+  (t) => [
+    index('admin_memberships_user_idx').on(t.userId),
+    unique('admin_memberships_user_role_org_key')
+      .on(t.userId, t.role, t.orgId)
+      .nullsNotDistinct(),
+  ],
+);
+
+/** Pending administrator access, claimed on first verified sign-in. */
+export const adminInvites = pgTable(
+  'admin_invites',
+  {
+    createdAt: timestamps.createdAt,
+    /** Lower-case email address. */
+    email: text('email').notNull(),
+    id: uuid('id').primaryKey().defaultRandom(),
+    invitedBy: text('invited_by').notNull(),
+    orgId: uuid('org_id').references(() => organizations.id, {
+      onDelete: 'cascade',
+    }),
+    role: adminRole('role').notNull(),
+  },
+  (t) => [
+    unique('admin_invites_email_role_org_key')
+      .on(t.email, t.role, t.orgId)
+      .nullsNotDistinct(),
+  ],
+);
+
+/**
+ * An organization's sign-in connector. The running configuration
+ * (including the client secret) lives in Dex; this row mirrors the
+ * non-secret settings for the admin UI.
+ */
+export const orgIdentityProviders = pgTable(
+  'org_identity_providers',
+  {
+    connectorId: text('connector_id').notNull(),
+    displayName: text('display_name').notNull(),
+    lastTest: jsonb('last_test').$type<{
+      at: string;
+      details: null | {
+        authorizationEndpoint: null | string;
+        issuer: null | string;
+        scopesSupported: string[];
+      };
+      message: string;
+      ok: boolean;
+    }>(),
+    orgId: uuid('org_id')
+      .primaryKey()
+      .references(() => organizations.id, {
+        onDelete: 'cascade',
+      }),
+    settings: jsonb('settings')
+      .$type<Record<string, unknown>>()
+      .notNull(),
+    type: text('type').$type<'oidc'>().notNull(),
+    ...timestamps,
+  },
+  (t) => [
+    uniqueIndex('org_identity_providers_connector_key').on(
+      t.connectorId,
+    ),
+  ],
 );
 
 export const auditLog = pgTable(

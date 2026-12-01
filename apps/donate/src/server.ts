@@ -18,6 +18,7 @@ import type { SsrRequestContext } from './shared/ssr-context';
 import { apiPlugin } from './api';
 import { loadConfig } from './api/config';
 import { DEFAULT_LOCALE } from './api/orgs/org.service';
+import { oidcWorkerRoutes } from './api/routes/oidc-worker.route';
 import { seoRoutes } from './api/routes/seo.route';
 import { createServices } from './api/services';
 
@@ -46,16 +47,26 @@ function buildApp(): FastifyInstance {
   // time) so build-time tooling can load this module without a database.
   void app.register(async (root) => {
     const services = await createServices(config, root.log);
-    root.addHook('onClose', () => services.database.close());
+    root.addHook('onClose', async () => {
+      services.dex.close();
+      await services.database.close();
+    });
 
     await root.register(apiPlugin, { prefix: '/api', services });
     await root.register(seoRoutes, { services });
+    await root.register(oidcWorkerRoutes, { services });
 
     await root.register(fastifyStatic, {
       index: false,
       maxAge: '1y',
       redirect: false,
       root: browserDistFolder,
+      setHeaders: (reply, path) => {
+        // Service workers must update promptly after deploys.
+        if (path.endsWith('OidcServiceWorker.js')) {
+          void reply.header('cache-control', 'no-cache');
+        }
+      },
       wildcard: false,
     });
 
@@ -71,8 +82,18 @@ function buildApp(): FastifyInstance {
         index: false,
         redirect: false,
         root: services.publicDir.path,
-        setHeaders: (reply) => {
+        setHeaders: (reply, path) => {
           void reply.header('cache-control', 'public, no-cache');
+          void reply.header('x-content-type-options', 'nosniff');
+          if (/\.svgz?$/i.test(path)) {
+            // Opened directly, an SVG is a document on this origin.
+            // Even if sanitizing missed something, it may not run
+            // script or load anything external.
+            void reply.header(
+              'content-security-policy',
+              "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox",
+            );
+          }
         },
         wildcard: true,
       });

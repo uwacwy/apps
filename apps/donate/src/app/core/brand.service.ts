@@ -51,4 +51,18 @@ export class BrandService {
       console.error('Unable to load brand configuration', error);
     }
   }
+
+  /** Refetches after an administrator changes the brand. */
+  async reload(): Promise<void> {
+    try {
+      const brand = await firstValueFrom(this.api.getBrand());
+      this.brand.set(brand);
+      this.headLinks.setStylesheet('brand', brand.styles);
+    } catch (error: unknown) {
+      console.error(
+        'Unable to reload brand configuration',
+        error,
+      );
+    }
+  }
 }

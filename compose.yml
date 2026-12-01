@@ -74,8 +74,9 @@ services:
       DATABASE_URL: postgres://donate:donate@postgres:5432/donate
       DB_MIGRATE_ON_BOOT: 'true'
       NG_ALLOWED_HOSTS: localhost
-      ADMIN_DEV_TOKEN: ${ADMIN_DEV_TOKEN:-}
       OIDC_ISSUER: http://dex.localhost:5556/dex
+      PLATFORM_ADMIN_EMAILS: ${PLATFORM_ADMIN_EMAILS:-admin@example.org}
+      PLATFORM_ADMIN_CONNECTOR_IDS: local
       DEX_GRPC_ADDR: dex:5557
       SMTP_URL: smtp://mailpit:1025
     ports:

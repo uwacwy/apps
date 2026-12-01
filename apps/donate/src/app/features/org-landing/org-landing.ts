@@ -6,17 +6,21 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {
+  DomSanitizer,
+  type SafeHtml,
+} from '@angular/platform-browser';
 import { type OrgLanding } from '@donate/shared/org';
 
 import { BrandService } from '../../core/brand.service';
 import { HeadLinks } from '../../core/head-links';
 import { SeoService } from '../../core/seo.service';
+import { SignInButton } from '../enroll/sign-in-button';
 import { NotFound } from '../not-found/not-found';
 
 @Component({
   host: { '[attr.lang]': 'landing()?.locale' },
-  imports: [NgOptimizedImage, NotFound, RouterLink],
+  imports: [NgOptimizedImage, NotFound, SignInButton],
   selector: 'app-org-landing',
   styleUrl: './org-landing.scss',
   templateUrl: './org-landing.html',
@@ -28,6 +32,18 @@ export class OrgLandingPage {
   protected readonly logo = computed(
     () => this.landing()?.manifest.assets.logo ?? null,
   );
+  private readonly sanitizer = inject(DomSanitizer);
+  /**
+   * Trusted because the API sanitizes the SVG to an allowlist and
+   * scopes its ids and styles (`src/api/orgs/inline-svg.ts`).
+   * Angular's HTML sanitizer would otherwise strip SVG entirely.
+   */
+  protected readonly logoSvg = computed((): null | SafeHtml => {
+    const svg = this.landing()?.logoSvg;
+    return svg
+      ? this.sanitizer.bypassSecurityTrustHtml(svg)
+      : null;
+  });
 
   constructor() {
     const seo = inject(SeoService);
@@ -51,7 +67,7 @@ export class OrgLandingPage {
         description:
           landing.seo.description ??
           $localize`:@@orgLandingDescription:${manifest.name}:orgName: employees can give to ${brand.name}:brandName: through payroll deduction using their workplace sign-in.`,
-        image: manifest.assets.logo?.src ?? null,
+        image: manifest.assets.logo?.raster ?? null,
         jsonLd: {
           '@context': 'https://schema.org',
           '@type': 'WebPage',

@@ -13,53 +13,33 @@ import {
   updateOrgRequestSchema,
 } from '@donate/shared/org';
 import multipart from '@fastify/multipart';
-import { timingSafeEqual } from 'node:crypto';
 import * as z from 'zod';
 
 import type { ApiOptions } from '../../index';
 
+import { forbidden } from '../../auth/auth.guards';
 import { badRequest, HttpError } from '../../http-error';
 import { MAX_LOGO_BYTES } from '../../orgs/org-logo';
 import { MAX_STYLES_BYTES } from '../../orgs/org-styles';
+import { actorOf, useAdminGuard } from './guard';
 
-const errors = {
+export const adminErrors = {
   400: apiErrorSchema,
   401: apiErrorSchema,
+  403: apiErrorSchema,
   404: apiErrorSchema,
 };
-
-function tokenMatches(
-  expected: string,
-  header: string | undefined,
-) {
-  const supplied = /^Bearer (.+)$/.exec(header ?? '')?.[1] ?? '';
-  const a = Buffer.from(expected);
-  const b = Buffer.from(supplied);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
+const errors = adminErrors;
 
 /**
- * Organization administration. Phase 1 guards these routes with a static
- * ADMIN_DEV_TOKEN; Phase 2 replaces this with OIDC admin sessions and
- * per-organization roles.
+ * Organization administration. Platform admins manage every
+ * organization; org admins only their own (and cannot create
+ * organizations or change their status).
  */
 export const adminOrgRoutes: FastifyPluginAsyncZod<
   ApiOptions
 > = async (app, { services }) => {
-  const token = services.config.adminDevToken;
-  const actor = 'admin-dev-token';
-
-  app.addHook('onRequest', (request, _reply, done) => {
-    if (!token) {
-      done(new HttpError(404, 'Not found'));
-    } else if (
-      !tokenMatches(token, request.headers.authorization)
-    ) {
-      done(new HttpError(401, 'Missing or invalid credentials'));
-    } else {
-      done();
-    }
-  });
+  useAdminGuard(app, services);
 
   await app.register(multipart, {
     limits: { fields: 4, files: 1, fileSize: MAX_LOGO_BYTES },
@@ -75,7 +55,12 @@ export const adminOrgRoutes: FastifyPluginAsyncZod<
   app.get(
     '/',
     { schema: { response: { 200: orgListSchema, ...errors } } },
-    () => services.orgs.list(),
+    async (request) => {
+      const access = await services.auth.access(request);
+      return access.platformAdmin
+        ? services.orgs.list()
+        : services.orgs.listByIds([...access.orgIds]);
+    },
   );
 
   app.post(
@@ -91,6 +76,8 @@ export const adminOrgRoutes: FastifyPluginAsyncZod<
       },
     },
     async (request, reply) => {
+      const { actor } =
+        await services.auth.requirePlatformAdmin(request);
       const org = await services.orgs.create(
         request.body,
         actor,
@@ -119,12 +106,17 @@ export const adminOrgRoutes: FastifyPluginAsyncZod<
         response: { 200: orgSchema, ...errors },
       },
     },
-    (request) =>
-      services.orgs.update(
+    async (request) => {
+      if (request.body.status !== undefined) {
+        const access = await services.auth.access(request);
+        if (!access.platformAdmin) throw forbidden();
+      }
+      return services.orgs.update(
         request.params.slug,
         request.body,
-        actor,
-      ),
+        await actorOf(services, request),
+      );
+    },
   );
 
   app.get(
@@ -165,12 +157,12 @@ export const adminOrgRoutes: FastifyPluginAsyncZod<
         response: { 200: orgContentSchema, ...errors },
       },
     },
-    (request) =>
+    async (request) =>
       services.orgs.putContent(
         request.params.slug,
         request.params.locale,
         request.body,
-        actor,
+        await actorOf(services, request),
       ),
   );
 
@@ -208,7 +200,7 @@ export const adminOrgRoutes: FastifyPluginAsyncZod<
         request.params.slug,
         file,
         alt,
-        actor,
+        await actorOf(services, request),
       );
     },
   );
@@ -222,7 +214,10 @@ export const adminOrgRoutes: FastifyPluginAsyncZod<
       },
     },
     async (request, reply) => {
-      await services.orgs.deleteLogo(request.params.slug, actor);
+      await services.orgs.deleteLogo(
+        request.params.slug,
+        await actorOf(services, request),
+      );
       return reply.code(204).send(null);
     },
   );
@@ -255,11 +250,11 @@ export const adminOrgRoutes: FastifyPluginAsyncZod<
         response: { 200: orgManifestSchema, ...errors },
       },
     },
-    (request) =>
+    async (request) =>
       services.orgs.putStyles(
         request.params.slug,
         request.body,
-        actor,
+        await actorOf(services, request),
       ),
   );
 
@@ -274,7 +269,7 @@ export const adminOrgRoutes: FastifyPluginAsyncZod<
     async (request, reply) => {
       await services.orgs.deleteStyles(
         request.params.slug,
-        actor,
+        await actorOf(services, request),
       );
       return reply.code(204).send(null);
     },

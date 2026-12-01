@@ -1,0 +1,128 @@
+<div class="container stack page">
+  <h1 i18n="@@adminSignInHeading">Administrator sign-in</h1>
+
+  @if (sessionExpired()) {
+    <div class="notice" role="alert">
+      <p i18n="@@adminSignInExpired">
+        Your session has ended. Sign in again to continue.
+      </p>
+    </div>
+  }
+
+  @if (status() === 'loading') {
+    <p role="status" i18n="@@adminSignInChecking">
+      Checking whether you're signed in…
+    </p>
+  } @else if (status() === 'signed-in') {
+    <div class="notice">
+      @if (error() === 'no-access') {
+        <p i18n="@@adminSignInNoAccess">
+          You're signed in as
+          {{ me()?.user?.email ?? me()?.user?.name }}, but this
+          account doesn't manage any organizations. Ask an
+          administrator to invite this email address, then sign
+          in again.
+        </p>
+      } @else if (error() === 'unavailable') {
+        <p i18n="@@adminSignInUnavailable">
+          We couldn't load your account. Try again in a moment.
+        </p>
+      } @else {
+        <p i18n="@@adminSignInAlready">
+          You're already signed in.
+        </p>
+      }
+      <div class="actions">
+        @if (!error()) {
+          <a
+            class="button"
+            routerLink="/admin"
+            i18n="@@adminSignInContinue"
+          >
+            Continue to administration
+          </a>
+        }
+        <button
+          class="button button--secondary"
+          type="button"
+          (click)="signOut()"
+          i18n="@@adminSignInSignOut"
+        >
+          Sign out
+        </button>
+      </div>
+    </div>
+  } @else {
+    <section aria-labelledby="staff-heading">
+      <h2 id="staff-heading" i18n="@@adminSignInStaffHeading">
+        {{ brand().shortName }} staff
+      </h2>
+      <p i18n="@@adminSignInStaffBody">
+        Sign in with your {{ brand().shortName }} account to
+        manage partner organizations and site settings.
+      </p>
+      <button
+        class="button"
+        type="button"
+        (click)="signInStaff()"
+        i18n="@@adminSignInStaffButton"
+      >
+        Staff sign-in
+      </button>
+      @if (staffError(); as message) {
+        <p class="field__error" role="alert">{{ message }}</p>
+      }
+    </section>
+
+    <section aria-labelledby="org-heading">
+      <h2 id="org-heading" i18n="@@adminSignInOrgHeading">
+        Partner organization administrators
+      </h2>
+      <p i18n="@@adminSignInOrgBody">
+        Sign in with your workplace account to manage your
+        organization's giving page.
+      </p>
+      <app-error-summary [form]="orgForm" />
+      <form [formRoot]="orgForm">
+        <div class="field">
+          <label
+            class="field__label"
+            for="org-slug"
+            i18n="@@adminSignInOrgLabel"
+            >Organization web address</label
+          >
+          <p
+            class="field__hint"
+            id="org-slug-hint"
+            i18n="@@adminSignInOrgHint"
+          >
+            The part after {{ origin() }}, for example "uwyo".
+          </p>
+          <app-field-errors
+            [field]="orgForm.slug"
+            for="org-slug"
+          />
+          <input
+            autocapitalize="none"
+            autocomplete="off"
+            class="field__control field__control--short"
+            id="org-slug"
+            spellcheck="false"
+            type="text"
+            [appFieldA11y]="orgForm.slug"
+            [formField]="orgForm.slug"
+            [hasHint]="true"
+          />
+        </div>
+        <button
+          class="button"
+          type="submit"
+          [disabled]="orgForm().submitting()"
+          i18n="@@adminSignInOrgButton"
+        >
+          Continue to workplace sign-in
+        </button>
+      </form>
+    </section>
+  }
+</div>

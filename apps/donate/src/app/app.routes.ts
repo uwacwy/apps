@@ -11,6 +11,20 @@ export const routes: Routes = [
   },
   {
     loadComponent: () =>
+      import('./features/auth/callback').then(
+        (m) => m.AuthCallbackPage,
+      ),
+    path: 'auth/callback',
+  },
+  {
+    loadChildren: () =>
+      import('./features/admin/admin.routes').then(
+        (m) => m.adminRoutes,
+      ),
+    path: 'admin',
+  },
+  {
+    loadComponent: () =>
       import('./features/org-landing/org-landing').then(
         (m) => m.OrgLandingPage,
       ),

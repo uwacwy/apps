@@ -9,7 +9,14 @@ import { hasZodFastifySchemaValidationErrors } from 'fastify-type-provider-zod';
 import type { Services } from './services';
 
 import { HttpError } from './http-error';
+import {
+  adminOrgAdminsRoutes,
+  platformAdminsRoutes,
+} from './routes/admin/admins.route';
+import { adminOrgIdpRoutes } from './routes/admin/org-idp.route';
 import { adminOrgRoutes } from './routes/admin/orgs.route';
+import { adminPlatformRoutes } from './routes/admin/platform.route';
+import { authRoutes } from './routes/auth/auth.route';
 import { healthRoute } from './routes/health/health.route';
 import { brandRoute } from './routes/public/brand.route';
 import { publicOrgRoutes } from './routes/public/orgs.route';
@@ -95,8 +102,25 @@ export const apiPlugin: FastifyPluginAsyncZod<
     prefix: '/orgs',
     services,
   });
+  await app.register(authRoutes, { services });
   await app.register(adminOrgRoutes, {
     prefix: '/admin/orgs',
+    services,
+  });
+  await app.register(adminOrgIdpRoutes, {
+    prefix: '/admin/orgs',
+    services,
+  });
+  await app.register(adminOrgAdminsRoutes, {
+    prefix: '/admin/orgs',
+    services,
+  });
+  await app.register(platformAdminsRoutes, {
+    prefix: '/admin/platform-admins',
+    services,
+  });
+  await app.register(adminPlatformRoutes, {
+    prefix: '/admin',
     services,
   });
 

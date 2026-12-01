@@ -28,6 +28,11 @@
               {
                 "glob": "**/*",
                 "input": "apps/donate/public"
+              },
+              {
+                "glob": "OidcServiceWorker.js",
+                "input": "node_modules/@axa-fr/oidc-client-service-worker/dist",
+                "output": "/"
               }
             ],
             "styles": [
@@ -82,6 +87,9 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 4000
+          },
           "configurations": {
             "production": {
               "buildTarget": "donate:build:production"

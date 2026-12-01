@@ -8,7 +8,8 @@ import type {
   UpdateOrgRequest,
 } from '@donate/shared/org';
 
-import { and, desc, eq } from 'drizzle-orm';
+import { DEFAULT_THEME } from '@donate/shared/theme';
+import { and, desc, eq, inArray } from 'drizzle-orm';
 import { readFile, rm, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -20,6 +21,7 @@ import {
   auditLog,
   organizations,
   orgContent,
+  orgIdentityProviders,
 } from '../db/schema';
 import {
   badRequest,
@@ -27,6 +29,7 @@ import {
   notFound,
   unavailable,
 } from '../http-error';
+import { createInlineSvgReader } from './inline-svg';
 import {
   LogoValidationError,
   processLogo,
@@ -35,10 +38,12 @@ import {
 } from './org-logo';
 import {
   StylesValidationError,
-  validateOrgStyles,
+  type ThemeTokens,
+  validateThemeStyles,
 } from './org-styles';
 
 export const DEFAULT_LOCALE = 'en-US';
+export const MAX_LOGO_ALT_LENGTH = 250;
 
 export interface OrgService {
   create(input: CreateOrgRequest, actor: string): Promise<Org>;
@@ -57,6 +62,8 @@ export interface OrgService {
   ): Promise<null | OrgManifest>;
   getStyles(slug: string): Promise<null | string>;
   list(): Promise<Org[]>;
+  /** Organizations by ID (for scoping admin lists). */
+  listByIds(ids: readonly string[]): Promise<Org[]>;
   listPublished(): Promise<{ slug: string; updatedAt: Date }[]>;
   putContent(
     slug: string,
@@ -86,10 +93,13 @@ type ContentRow = typeof orgContent.$inferSelect;
 type OrgRow = typeof organizations.$inferSelect;
 
 export function createOrgService(deps: {
+  /** Platform theme that organization overrides are checked against. */
+  baseTheme?: () => Promise<ThemeTokens>;
   db: Database;
   publicDir: null | string;
 }): OrgService {
   const { db } = deps;
+  const readInlineSvg = createInlineSvgReader();
 
   function assetDir(slug: string): string {
     if (!deps.publicDir) {
@@ -141,6 +151,25 @@ export function createOrgService(deps: {
       .where(eq(organizations.id, org.id));
   }
 
+  async function inlineLogo(
+    slug: string,
+    manifest: OrgManifest,
+  ): Promise<null | string> {
+    const logo = manifest.assets.logo;
+    if (!deps.publicDir || logo?.type !== 'image/svg+xml') {
+      return null;
+    }
+    const version = new URL(
+      logo.src,
+      'http://x',
+    ).searchParams.get('v');
+    return readInlineSvg(
+      join(orgPublicDir(deps.publicDir, slug), 'logo.svg'),
+      version ?? '',
+      'org-logo',
+    );
+  }
+
   async function manifestFor(org: Org): Promise<OrgManifest> {
     let logo: OrgManifest['assets']['logo'] = null;
     let styles: null | string = null;
@@ -149,12 +178,16 @@ export function createOrgService(deps: {
       const base = `/orgs/${org.slug}`;
       const info = await readLogoInfo(dir);
       if (info) {
+        const v = `?v=${info.version}`;
+        const svg = info.ext === 'svg';
         logo = {
           alt: org.logoAlt ?? '',
           height: info.height,
-          src: `${base}/logo.${info.ext}?v=${info.version}`,
+          includesName: org.logoIncludesName,
+          raster: `${base}/logo.${svg ? 'png' : info.ext}${v}`,
+          src: `${base}/logo.${info.ext}${v}`,
           type: info.type,
-          webp: `${base}/logo.webp?v=${info.version}`,
+          webp: svg ? null : `${base}/logo.webp${v}`,
           width: info.width,
         };
       }
@@ -258,17 +291,33 @@ export function createOrgService(deps: {
         contents.find((c) => c.locale === DEFAULT_LOCALE) ??
         contents[0];
       const org = toOrg(row);
-      const updated = [row.updatedAt, content?.updatedAt].filter(
-        (d): d is Date => d !== undefined,
-      );
+      const manifest = await manifestFor(org);
+      const [idp] = await db
+        .select()
+        .from(orgIdentityProviders)
+        .where(eq(orgIdentityProviders.orgId, row.id))
+        .limit(1);
+      const updated = [
+        row.updatedAt,
+        content?.updatedAt,
+        idp?.updatedAt,
+      ].filter((d): d is Date => d !== undefined);
       return {
         appealHtml: content?.appealHtml ?? '',
         locale: content?.locale ?? DEFAULT_LOCALE,
-        manifest: await manifestFor(org),
+        logoSvg: await inlineLogo(org.slug, manifest),
+        manifest,
         seo: {
           description: content?.seoDescription ?? null,
           title: content?.seoTitle ?? null,
         },
+        signIn: idp
+          ? {
+              connectorId: idp.connectorId,
+              displayName: idp.displayName,
+              label: content?.signInLabel ?? null,
+            }
+          : null,
         updatedAt: new Date(
           Math.max(...updated.map((d) => d.getTime())),
         ).toISOString(),
@@ -307,6 +356,16 @@ export function createOrgService(deps: {
       return rows.map(toOrg);
     },
 
+    async listByIds(ids) {
+      if (ids.length === 0) return [];
+      const rows = await db
+        .select()
+        .from(organizations)
+        .where(inArray(organizations.id, [...ids]))
+        .orderBy(organizations.name);
+      return rows.map(toOrg);
+    },
+
     async listPublished() {
       return db
         .select({
@@ -327,6 +386,7 @@ export function createOrgService(deps: {
         orgId: org.id,
         seoDescription: input.seoDescription,
         seoTitle: input.seoTitle,
+        signInLabel: input.signInLabel ?? null,
       };
       const [row] = await db
         .insert(orgContent)
@@ -350,6 +410,11 @@ export function createOrgService(deps: {
           'Alternative text for the logo is required.',
         );
       }
+      if (altText.length > MAX_LOGO_ALT_LENGTH) {
+        throw badRequest(
+          `Alternative text must be at most ${String(MAX_LOGO_ALT_LENGTH)} characters.`,
+        );
+      }
       try {
         await processLogo(file, assetDir(slug));
       } catch (error) {
@@ -371,7 +436,10 @@ export function createOrgService(deps: {
       const org = await requireRow(slug);
       let clean: string;
       try {
-        clean = validateOrgStyles(css);
+        clean = validateThemeStyles(
+          css,
+          await (deps.baseTheme?.() ?? DEFAULT_THEME),
+        );
       } catch (error) {
         if (error instanceof StylesValidationError) {
           throw badRequest(error.message);
@@ -421,6 +489,7 @@ function toContent(row: ContentRow): OrgContent {
     locale: row.locale,
     seoDescription: row.seoDescription,
     seoTitle: row.seoTitle,
+    signInLabel: row.signInLabel,
     updatedAt: row.updatedAt.toISOString(),
   };
 }
@@ -430,6 +499,7 @@ function toOrg(row: OrgRow): Org {
     createdAt: row.createdAt.toISOString(),
     id: row.id,
     logoAlt: row.logoAlt,
+    logoIncludesName: row.logoIncludesName,
     name: row.name,
     slug: row.slug,
     status: row.status,

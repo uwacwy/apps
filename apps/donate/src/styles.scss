@@ -1,5 +1,6 @@
 @use 'styles/tokens';
 @use 'styles/a11y';
+@use 'styles/forms';
 
 *,
 *::before,
@@ -72,6 +73,10 @@ img {
   &.button--accent {
     background: var(--color-accent);
     color: var(--color-on-accent);
+
+    &:hover {
+      background: var(--color-accent-strong);
+    }
   }
 }
 

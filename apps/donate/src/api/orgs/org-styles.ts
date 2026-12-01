@@ -12,6 +12,8 @@ const PROPERTY = /^--[a-z0-9-]{1,64}$/i;
 const FORBIDDEN_VALUE =
   /url\s*\(|image-set|expression\s*\(|@import|javascript:|\\|<|>/i;
 
+export type ThemeTokens = Readonly<Record<string, string>>;
+
 export class StylesValidationError extends Error {
   constructor(readonly issues: string[]) {
     super(issues.join(' '));
@@ -19,11 +21,42 @@ export class StylesValidationError extends Error {
 }
 
 /**
- * Organization stylesheets may only override CSS custom properties on
- * `:root`. This blocks remote resource loading, selector-based content
- * injection and layout tampering, and lets us contrast-check the result.
+ * Lenient read of the `:root` custom properties in a stylesheet that
+ * was already validated when it was saved.
  */
-export function validateOrgStyles(css: string): string {
+export function readThemeOverrides(
+  css: null | string,
+): Record<string, string> {
+  const overrides: Record<string, string> = {};
+  if (!css) {
+    return overrides;
+  }
+  try {
+    postcss.parse(css).walkDecls((decl) => {
+      if (
+        decl.parent?.type === 'rule' &&
+        decl.parent.selector.trim() === ':root' &&
+        PROPERTY.test(decl.prop)
+      ) {
+        overrides[decl.prop.toLowerCase()] = decl.value.trim();
+      }
+    });
+  } catch {
+    return {};
+  }
+  return overrides;
+}
+
+/**
+ * Theme stylesheets (platform and organization) may only override CSS
+ * custom properties on `:root`. This blocks remote resource loading,
+ * selector-based content injection and layout tampering, and lets us
+ * contrast-check the result against the `base` tokens it overrides.
+ */
+export function validateThemeStyles(
+  css: string,
+  base: ThemeTokens = DEFAULT_THEME,
+): string {
   if (Buffer.byteLength(css, 'utf8') > MAX_STYLES_BYTES) {
     throw new StylesValidationError([
       `Stylesheet must be at most ${String(MAX_STYLES_BYTES / 1024)} KB.`,
@@ -79,7 +112,7 @@ export function validateOrgStyles(css: string): string {
     });
   });
 
-  issues.push(...checkContrast(overrides));
+  issues.push(...checkContrast(overrides, base));
   if (issues.length) {
     throw new StylesValidationError([...new Set(issues)]);
   }
@@ -88,9 +121,10 @@ export function validateOrgStyles(css: string): string {
 
 function checkContrast(
   overrides: Map<string, string>,
+  base: ThemeTokens,
 ): string[] {
   const tokens = new Map([
-    ...Object.entries(DEFAULT_THEME),
+    ...Object.entries(base),
     ...overrides,
   ]);
   const issues: string[] = [];

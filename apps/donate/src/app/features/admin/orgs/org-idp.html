@@ -1,0 +1,393 @@
+<h1 i18n="@@orgIdpHeading">Workplace sign-in</h1>
+<p i18n="@@orgIdpIntro">
+  Connect your organization's identity provider (for example
+  Microsoft Entra ID, Okta or Google Workspace) so employees can
+  sign in with their work accounts. Any provider that supports
+  OpenID Connect works.
+</p>
+
+@if (status.isLoading() && !status.hasValue()) {
+  <p role="status" i18n="@@orgIdpLoading">
+    Loading sign-in settings…
+  </p>
+} @else if (loadError(); as error) {
+  <p class="field__error" role="alert">{{ error }}</p>
+} @else {
+  <section aria-labelledby="idp-register-heading" class="notice">
+    <h2 id="idp-register-heading" i18n="@@orgIdpRegisterHeading">
+      Step 1: register this site with your provider
+    </h2>
+    <p i18n="@@orgIdpRegisterIntro">
+      Create a web application (confidential client) in your
+      identity provider and add this redirect URL:
+    </p>
+    <div class="copy-row">
+      <code id="idp-redirect">{{ redirectUri() }}</code>
+      <button
+        aria-describedby="idp-redirect"
+        class="button button--secondary"
+        type="button"
+        (click)="copyRedirect()"
+        i18n="@@orgIdpCopy"
+      >
+        Copy redirect URL
+      </button>
+    </div>
+    <p class="status-message" role="status">{{ copied() }}</p>
+  </section>
+
+  <h2 i18n="@@orgIdpSettingsHeading">
+    Step 2: enter your provider's details
+  </h2>
+  <app-error-summary [form]="idpForm" />
+  <form [formRoot]="idpForm">
+    <div class="field">
+      <label
+        class="field__label"
+        for="idp-display-name"
+        i18n="@@idpDisplayNameLabel"
+        >Provider name</label
+      >
+      <p
+        class="field__hint"
+        id="idp-display-name-hint"
+        i18n="@@idpDisplayNameHint"
+      >
+        Shown to employees, for example "Sign in with UW Login".
+      </p>
+      <app-field-errors
+        [field]="idpForm.displayName"
+        for="idp-display-name"
+      />
+      <input
+        class="field__control"
+        id="idp-display-name"
+        type="text"
+        [appFieldA11y]="idpForm.displayName"
+        [formField]="idpForm.displayName"
+        [hasHint]="true"
+      />
+    </div>
+
+    <div class="field">
+      <label
+        class="field__label"
+        for="idp-issuer"
+        i18n="@@idpIssuerLabel"
+        >Issuer URL</label
+      >
+      <p
+        class="field__hint"
+        id="idp-issuer-hint"
+        i18n="@@idpIssuerHint"
+      >
+        The address your provider publishes its OpenID
+        configuration under, without
+        "/.well-known/openid-configuration".
+      </p>
+      <app-field-errors
+        [field]="idpForm.issuer"
+        for="idp-issuer"
+      />
+      <div class="copy-row">
+        <input
+          autocomplete="url"
+          class="field__control"
+          id="idp-issuer"
+          inputmode="url"
+          spellcheck="false"
+          type="url"
+          [appFieldA11y]="idpForm.issuer"
+          [formField]="idpForm.issuer"
+          [hasHint]="true"
+        />
+        <button
+          class="button button--secondary"
+          type="button"
+          [disabled]="testing()"
+          (click)="test()"
+          i18n="@@idpTest"
+        >
+          Test connection
+        </button>
+      </div>
+      <div aria-live="polite" class="test-result">
+        @if (testing()) {
+          <p i18n="@@idpTesting">Testing the connection…</p>
+        } @else if (lastTest(); as result) {
+          <p [class.field__error]="!result.ok">
+            @if (result.ok) {
+              <strong i18n="@@idpTestOk"
+                >✓ Connection works.</strong
+              >
+            } @else {
+              <strong i18n="@@idpTestFailed"
+                >✗ Connection failed.</strong
+              >
+            }
+            {{ result.message }}
+          </p>
+        }
+      </div>
+    </div>
+
+    <div class="field">
+      <label
+        class="field__label"
+        for="idp-client-id"
+        i18n="@@idpClientIdLabel"
+        >Client ID</label
+      >
+      <app-field-errors
+        [field]="idpForm.clientId"
+        for="idp-client-id"
+      />
+      <input
+        autocomplete="off"
+        class="field__control"
+        id="idp-client-id"
+        spellcheck="false"
+        type="text"
+        [appFieldA11y]="idpForm.clientId"
+        [formField]="idpForm.clientId"
+      />
+    </div>
+
+    <div class="field">
+      <label
+        class="field__label"
+        for="idp-client-secret"
+        i18n="@@idpSecretLabel"
+        >Client secret</label
+      >
+      @if (idp()?.hasClientSecret) {
+        <p
+          class="field__hint"
+          id="idp-client-secret-hint"
+          i18n="@@idpSecretKeepHint"
+        >
+          A secret is saved. Leave this blank to keep it.
+        </p>
+      } @else {
+        <p
+          class="field__hint"
+          id="idp-client-secret-hint"
+          i18n="@@idpSecretHint"
+        >
+          Stored encrypted and never shown again.
+        </p>
+      }
+      <app-field-errors
+        [field]="idpForm.clientSecret"
+        for="idp-client-secret"
+      />
+      <input
+        autocomplete="new-password"
+        class="field__control"
+        id="idp-client-secret"
+        spellcheck="false"
+        type="password"
+        [appFieldA11y]="idpForm.clientSecret"
+        [formField]="idpForm.clientSecret"
+        [hasHint]="true"
+      />
+    </div>
+
+    <details class="advanced">
+      <summary i18n="@@idpAdvanced">Advanced settings</summary>
+      <div class="field">
+        <label
+          class="field__label"
+          for="idp-scopes"
+          i18n="@@idpScopesLabel"
+          >Scopes</label
+        >
+        <p
+          class="field__hint"
+          id="idp-scopes-hint"
+          i18n="@@idpScopesHint"
+        >
+          Separated by spaces. Usually "openid profile email".
+        </p>
+        <app-field-errors
+          [field]="idpForm.scopes"
+          for="idp-scopes"
+        />
+        <input
+          class="field__control"
+          id="idp-scopes"
+          spellcheck="false"
+          type="text"
+          [appFieldA11y]="idpForm.scopes"
+          [formField]="idpForm.scopes"
+          [hasHint]="true"
+        />
+      </div>
+
+      <fieldset>
+        <legend i18n="@@idpClaimsLegend">Claim names</legend>
+        <p class="field__hint" i18n="@@idpClaimsHint">
+          Leave blank to use the standard OpenID Connect claims.
+        </p>
+        <div class="field">
+          <label
+            class="field__label"
+            for="idp-user-id-key"
+            i18n="@@idpUserIdKeyLabel"
+            >User ID claim</label
+          >
+          <app-field-errors
+            [field]="idpForm.userIdKey"
+            for="idp-user-id-key"
+          />
+          <input
+            class="field__control field__control--short"
+            id="idp-user-id-key"
+            spellcheck="false"
+            type="text"
+            [appFieldA11y]="idpForm.userIdKey"
+            [formField]="idpForm.userIdKey"
+          />
+        </div>
+        <div class="field">
+          <label
+            class="field__label"
+            for="idp-user-name-key"
+            i18n="@@idpUserNameKeyLabel"
+            >Name claim</label
+          >
+          <app-field-errors
+            [field]="idpForm.userNameKey"
+            for="idp-user-name-key"
+          />
+          <input
+            class="field__control field__control--short"
+            id="idp-user-name-key"
+            spellcheck="false"
+            type="text"
+            [appFieldA11y]="idpForm.userNameKey"
+            [formField]="idpForm.userNameKey"
+          />
+        </div>
+        <div class="field">
+          <label
+            class="field__label"
+            for="idp-claim-email"
+            i18n="@@idpClaimEmailLabel"
+            >Email claim</label
+          >
+          <app-field-errors
+            [field]="idpForm.claimEmail"
+            for="idp-claim-email"
+          />
+          <input
+            class="field__control field__control--short"
+            id="idp-claim-email"
+            spellcheck="false"
+            type="text"
+            [appFieldA11y]="idpForm.claimEmail"
+            [formField]="idpForm.claimEmail"
+          />
+        </div>
+        <div class="field">
+          <label
+            class="field__label"
+            for="idp-claim-groups"
+            i18n="@@idpClaimGroupsLabel"
+            >Groups claim</label
+          >
+          <app-field-errors
+            [field]="idpForm.claimGroups"
+            for="idp-claim-groups"
+          />
+          <input
+            class="field__control field__control--short"
+            id="idp-claim-groups"
+            spellcheck="false"
+            type="text"
+            [appFieldA11y]="idpForm.claimGroups"
+            [formField]="idpForm.claimGroups"
+          />
+        </div>
+        <div class="field">
+          <label
+            class="field__label"
+            for="idp-claim-username"
+            i18n="@@idpClaimUsernameLabel"
+            >Employee number claim</label
+          >
+          <p
+            class="field__hint"
+            id="idp-claim-username-hint"
+            i18n="@@idpClaimUsernameHint"
+          >
+            Optional. For example "employeeNumber", to help
+            payroll match pledges to employees.
+          </p>
+          <app-field-errors
+            [field]="idpForm.claimPreferredUsername"
+            for="idp-claim-username"
+          />
+          <input
+            class="field__control field__control--short"
+            id="idp-claim-username"
+            spellcheck="false"
+            type="text"
+            [appFieldA11y]="idpForm.claimPreferredUsername"
+            [formField]="idpForm.claimPreferredUsername"
+            [hasHint]="true"
+          />
+        </div>
+      </fieldset>
+
+      <label class="choice">
+        <input
+          type="checkbox"
+          [formField]="idpForm.getUserInfo"
+        />
+        <span i18n="@@idpGetUserInfo"
+          >Fetch extra profile details from the provider's user
+          info endpoint</span
+        >
+      </label>
+      <label class="choice">
+        <input
+          type="checkbox"
+          [formField]="idpForm.insecureSkipEmailVerified"
+        />
+        <span i18n="@@idpSkipEmailVerified"
+          >Trust email addresses even if the provider doesn't
+          mark them as verified (needed for some Microsoft
+          tenants)</span
+        >
+      </label>
+    </details>
+
+    <div class="actions">
+      <button
+        class="button"
+        type="submit"
+        [disabled]="idpForm().submitting()"
+        i18n="@@idpSave"
+      >
+        Save sign-in settings
+      </button>
+    </div>
+  </form>
+
+  @if (idp()) {
+    <app-confirm-button
+      confirmLabel="Remove sign-in"
+      i18n-confirmLabel="@@idpRemoveConfirm"
+      message="Employees won't be able to sign in until you set it up again."
+      i18n-message="@@idpRemoveMessage"
+      title="Remove workplace sign-in?"
+      i18n-title="@@idpRemoveTitle"
+      [danger]="true"
+      (confirmed)="remove()"
+      i18n="@@idpRemove"
+      >Remove workplace sign-in</app-confirm-button
+    >
+  }
+  <p class="status-message" role="status">{{ message() }}</p>
+}

@@ -1,0 +1,227 @@
+<h1 i18n="@@orgContentHeading">Page content</h1>
+<p i18n="@@orgContentIntro">
+  This text appears on your organization's giving page and in
+  search results. Each language has its own content.
+</p>
+
+<form
+  class="locale-form"
+  novalidate
+  (submit)="changeLocale($event)"
+>
+  <div class="field">
+    <label
+      class="field__label"
+      for="content-locale"
+      i18n="@@orgContentLocaleLabel"
+      >Language</label
+    >
+    <p
+      class="field__hint"
+      id="content-locale-hint"
+      i18n="@@orgContentLocaleHint"
+    >
+      A language tag such as "en-US" (English) or "es-US"
+      (Spanish). Currently editing: {{ locale() }}.
+    </p>
+    <app-field-errors
+      [field]="localeForm.locale"
+      for="content-locale"
+    />
+    <input
+      autocapitalize="none"
+      class="field__control field__control--short"
+      id="content-locale"
+      list="content-locales"
+      spellcheck="false"
+      type="text"
+      [appFieldA11y]="localeForm.locale"
+      [formField]="localeForm.locale"
+      [hasHint]="true"
+    />
+    <datalist id="content-locales">
+      <option value="en-US"></option>
+      <option value="es-US"></option>
+      <option value="fr-CA"></option>
+    </datalist>
+  </div>
+  <button
+    class="button button--secondary"
+    type="submit"
+    i18n="@@orgContentLocaleSwitch"
+  >
+    Edit this language
+  </button>
+</form>
+
+@if (content.isLoading()) {
+  <p role="status" i18n="@@orgContentLoading">
+    Loading content…
+  </p>
+} @else if (loadError(); as message) {
+  <p class="field__error" role="alert">{{ message }}</p>
+} @else {
+  @if (!content.value()) {
+    <p class="notice" i18n="@@orgContentNew">
+      There is no {{ locale() }} content yet. Saving creates it.
+    </p>
+  }
+  <app-error-summary [form]="contentForm" />
+  <form [formRoot]="contentForm">
+    <div class="field">
+      <label
+        class="field__label"
+        for="content-appeal"
+        i18n="@@orgContentAppealLabel"
+        >Appeal</label
+      >
+      <p
+        class="field__hint"
+        id="content-appeal-hint"
+        i18n="@@orgContentAppealHint"
+      >
+        Why employees should give. Use Markdown: "## Heading",
+        "**bold**", "- list item", "[link text](https://…)".
+      </p>
+      <app-field-errors
+        [field]="contentForm.appealMarkdown"
+        for="content-appeal"
+      />
+      <textarea
+        class="field__control"
+        id="content-appeal"
+        rows="14"
+        [appFieldA11y]="contentForm.appealMarkdown"
+        [formField]="contentForm.appealMarkdown"
+        [hasHint]="true"
+      ></textarea>
+    </div>
+    <div class="actions">
+      <button
+        class="button button--secondary"
+        type="button"
+        (click)="showPreview()"
+        i18n="@@orgContentPreview"
+      >
+        Preview appeal
+      </button>
+    </div>
+    @if (previewError(); as message) {
+      <p class="field__error" role="alert">{{ message }}</p>
+    }
+    @if (preview() !== null) {
+      <section class="preview" aria-labelledby="preview-heading">
+        <h2
+          id="preview-heading"
+          i18n="@@orgContentPreviewHeading"
+        >
+          Preview
+        </h2>
+        <div class="prose" [innerHTML]="preview()"></div>
+      </section>
+    }
+
+    <div class="field">
+      <label
+        class="field__label"
+        for="content-sign-in-label"
+        i18n="@@orgContentSignInLabel"
+        >Sign-in button text (optional)</label
+      >
+      <p
+        class="field__hint"
+        id="content-sign-in-label-hint"
+        i18n="@@orgContentSignInLabelHint"
+      >
+        For example "Login with WyoOne". Leave empty to use "Sign
+        in with" and your sign-in name.
+      </p>
+      <app-field-errors
+        [field]="contentForm.signInLabel"
+        for="content-sign-in-label"
+      />
+      <input
+        class="field__control"
+        id="content-sign-in-label"
+        type="text"
+        [appFieldA11y]="contentForm.signInLabel"
+        [formField]="contentForm.signInLabel"
+        [hasHint]="true"
+      />
+    </div>
+
+    <fieldset>
+      <legend i18n="@@orgContentSeoLegend">
+        Search engines
+      </legend>
+      <div class="field">
+        <label
+          class="field__label"
+          for="content-seo-title"
+          i18n="@@orgContentSeoTitleLabel"
+          >Page title (optional)</label
+        >
+        <p
+          class="field__hint"
+          id="content-seo-title-hint"
+          i18n="@@orgContentSeoTitleHint"
+        >
+          Leave empty to use "{{ ctx.current().name }} employee
+          giving".
+        </p>
+        <app-field-errors
+          [field]="contentForm.seoTitle"
+          for="content-seo-title"
+        />
+        <input
+          class="field__control"
+          id="content-seo-title"
+          type="text"
+          [appFieldA11y]="contentForm.seoTitle"
+          [formField]="contentForm.seoTitle"
+          [hasHint]="true"
+        />
+      </div>
+      <div class="field">
+        <label
+          class="field__label"
+          for="content-seo-description"
+          i18n="@@orgContentSeoDescriptionLabel"
+          >Description (optional)</label
+        >
+        <p
+          class="field__hint"
+          id="content-seo-description-hint"
+          i18n="@@orgContentSeoDescriptionHint"
+        >
+          Shown under the title in search results. Up to 300
+          characters.
+        </p>
+        <app-field-errors
+          [field]="contentForm.seoDescription"
+          for="content-seo-description"
+        />
+        <textarea
+          class="field__control field__control--prose"
+          id="content-seo-description"
+          rows="3"
+          [appFieldA11y]="contentForm.seoDescription"
+          [formField]="contentForm.seoDescription"
+          [hasHint]="true"
+        ></textarea>
+      </div>
+    </fieldset>
+
+    <div class="actions">
+      <button
+        class="button"
+        type="submit"
+        [disabled]="contentForm().submitting()"
+        i18n="@@orgContentSave"
+      >
+        Save page content
+      </button>
+      <p class="status-message" role="status">{{ saved() }}</p>
+    </div>
+  </form>
+}

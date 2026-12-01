@@ -2,33 +2,63 @@
   <article aria-labelledby="org-title">
     <header class="org-hero">
       <div class="container org-hero__inner">
-        @if (logo(); as logo) {
-          <picture class="org-hero__logo">
-            <source [srcset]="logo.webp" type="image/webp" />
-            <img
-              [alt]="logo.alt"
-              [height]="logo.height"
-              [ngSrc]="logo.src"
-              [width]="logo.width"
-              priority
-            />
-          </picture>
-        }
         <div>
-          <p
-            class="org-hero__eyebrow"
-            i18n="@@orgLandingEyebrow"
+          @if (logo(); as logo) {
+            @if (logoSvg(); as svg) {
+              <!-- Inline so the logo can use currentColor. -->
+              <div
+                class="org-hero__logo org-hero__logo--inline"
+                [attr.aria-hidden]="logo.alt ? null : 'true'"
+                [attr.aria-label]="logo.alt || null"
+                [attr.role]="logo.alt ? 'img' : null"
+                [innerHTML]="svg"
+                [style.aspect-ratio]="
+                  logo.width + ' / ' + logo.height
+                "
+              ></div>
+            } @else {
+              <picture class="org-hero__logo">
+                @if (logo.webp; as webp) {
+                  <source [srcset]="webp" type="image/webp" />
+                }
+                <img
+                  [alt]="logo.alt"
+                  [height]="logo.height"
+                  [ngSrc]="logo.src"
+                  [width]="logo.width"
+                  priority
+                />
+              </picture>
+            }
+          }
+          <h1
+            id="org-title"
+            [class.visually-hidden]="logo()?.includesName"
           >
-            {{ brand().name }} workplace giving
-          </p>
-          <h1 id="org-title">{{ landing.manifest.name }}</h1>
-          <a
-            class="button button--accent"
-            [routerLink]="['/', landing.manifest.slug, 'enroll']"
-            i18n="@@orgLandingCta"
-          >
-            Give through payroll
-          </a>
+            {{ landing.manifest.name }}
+          </h1>
+          @if (landing.signIn; as signIn) {
+            <p
+              class="org-hero__cta-intro"
+              i18n="@@orgLandingCtaIntro"
+            >
+              Give through payroll deduction. Sign in with your
+              work account to get started.
+            </p>
+            @let enroll =
+              '/' + landing.manifest.slug + '/enroll';
+            <app-sign-in-button
+              [href]="enroll"
+              [returnTo]="enroll"
+              [signIn]="signIn"
+            />
+          } @else {
+            <p class="notice" i18n="@@orgLandingNoSignIn">
+              Online sign-in isn't available for this
+              organization yet. Contact your HR or giving
+              campaign coordinator to give through payroll.
+            </p>
+          }
         </div>
       </div>
     </header>

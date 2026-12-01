@@ -63,12 +63,26 @@ test.describe('organization landing page', () => {
   test('client navigation focuses main and updates the title', async ({
     page,
   }) => {
-    await page.goto('/example-university');
-    await page
-      .getByRole('link', { name: 'Give through payroll' })
-      .click();
+    await page.goto('/example-university/enroll');
     await expect(page).toHaveTitle(/Enroll/);
+    await page
+      .getByRole('link', {
+        name: "Back to your organization's giving page",
+      })
+      .click();
+    await expect(page).toHaveTitle(/Example University/);
     await expect(page.locator('main#main')).toBeFocused();
+  });
+
+  test('offers workplace sign-in on the giving page', async ({
+    page,
+  }) => {
+    await page.goto('/example-university');
+    await expect(
+      page.getByRole('link', {
+        name: 'Sign in with ExampleU Login',
+      }),
+    ).toHaveAttribute('href', '/example-university/enroll');
   });
 });
 
