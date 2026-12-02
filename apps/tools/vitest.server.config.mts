@@ -7,6 +7,15 @@ export default defineConfig({
   resolve: {
     alias: [
       {
+        find: /^@urls\/(client|server|shared|server-shared|redirect-server)$/,
+        replacement: fileURLToPath(
+          new URL(
+            '../../tools/urls/$1/index.ts',
+            import.meta.url,
+          ),
+        ),
+      },
+      {
         find: /^@uwacwy\/ui\/(.*)$/,
         replacement: fileURLToPath(
           new URL('../../projects/ui/src/$1', import.meta.url),
@@ -22,7 +31,10 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    include: ['src/**/*.test.ts'],
+    include: [
+      'src/**/*.test.ts',
+      '../../tools/urls/**/*.test.ts',
+    ],
     root: fileURLToPath(new URL('.', import.meta.url)),
   },
 });

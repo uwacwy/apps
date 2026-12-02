@@ -23,6 +23,15 @@
   margin-block-start: var(--space-4);
 }
 
+.button {
+  line-height: 1;
+}
+
+.button.button--small {
+  font-weight: normal;
+  padding: var(--space-1) var(--space-2);
+}
+
 .button.button--secondary {
   background: var(--color-surface);
   border-color: var(--color-primary);

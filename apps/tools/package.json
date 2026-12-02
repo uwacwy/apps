@@ -3,8 +3,8 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "lint": "eslint .",
-    "lint:typed": "eslint -c eslint.config.typed.mjs .",
+    "lint": "cd ../.. && eslint apps/tools tools/urls",
+    "lint:typed": "cd ../.. && eslint -c eslint.config.typed.mjs apps/tools tools/urls",
     "test:server": "vitest run -c vitest.server.config.mts",
     "e2e": "playwright test -c playwright.config.mjs"
   }

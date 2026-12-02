@@ -109,7 +109,8 @@ services:
       context: .
       dockerfile: apps/tools/Dockerfile
     environment:
-      PORT: 4100
+      PORT: 8080
+      PUBLIC_PORT: 8181
       DATABASE_URL: postgres://tools:tools@tools-postgres:5432/tools
       DB_MIGRATE_ON_BOOT: 'true'
       NG_ALLOWED_HOSTS: localhost
@@ -117,10 +118,11 @@ services:
       OIDC_CLIENT_ID: tools
       TOOLS_ADMIN_EMAILS: ${TOOLS_ADMIN_EMAILS:-admin@example.org}
       SHORT_HOSTS: s.localhost
-      SHORT_BASE_URL: http://s.localhost:4100
+      SHORT_BASE_URL: http://s.localhost:4101
       URL_SHORTENER_ROOT_REDIRECT: ${URL_SHORTENER_ROOT_REDIRECT:-}
     ports:
-      - '4100:4100'
+      - '4100:8080'
+      - '4101:8181'
     depends_on:
       tools-postgres:
         condition: service_healthy

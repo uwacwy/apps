@@ -233,7 +233,10 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "tsConfig": "apps/tools/tsconfig.spec.json",
-            "include": ["**/*.spec.ts"]
+            "include": [
+              "**/*.spec.ts",
+              "../../tools/urls/client/**/*.spec.ts"
+            ]
           }
         },
         "lint": {
@@ -241,9 +244,11 @@
           "options": {
             "lintFilePatterns": [
               "apps/tools/**/*.ts",
-              "apps/tools/**/*.html"
+              "apps/tools/**/*.html",
+              "tools/urls/**/*.ts",
+              "tools/urls/**/*.html"
             ],
-            "eslintConfig": "apps/tools/eslint.config.mjs"
+            "eslintConfig": "eslint.config.mjs"
           }
         },
         "lint:typed": {
@@ -251,9 +256,11 @@
           "options": {
             "lintFilePatterns": [
               "apps/tools/**/*.ts",
-              "apps/tools/**/*.html"
+              "apps/tools/**/*.html",
+              "tools/urls/**/*.ts",
+              "tools/urls/**/*.html"
             ],
-            "eslintConfig": "apps/tools/eslint.config.typed.mjs"
+            "eslintConfig": "eslint.config.typed.mjs"
           }
         }
       }

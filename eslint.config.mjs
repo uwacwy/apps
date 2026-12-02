@@ -51,7 +51,39 @@ export default defineConfig(
     ],
     files: ['**/*.html'],
   },
+  {
+    files: [
+      'tools/urls/client/**/*.ts',
+      'tools/urls/shared/**/*.ts',
+    ],
+    rules: {
+      'no-restricted-globals': [
+        'error',
+        'process',
+        'Buffer',
+        '__dirname',
+        '__filename',
+      ],
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            '@urls/server',
+            '@urls/server-shared',
+            '@urls/redirect-server',
+            '@tools/*',
+            'node:*',
+          ],
+        },
+      ],
+    },
+  },
   perfectionist.configs['recommended-natural'],
   // Must be last so formatting is owned by Prettier.
   prettierRecommended,
+  {
+    rules: {
+      curly: 'error',
+    },
+  },
 );

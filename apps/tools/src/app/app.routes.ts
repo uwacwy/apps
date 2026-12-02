@@ -27,9 +27,7 @@ export const routes: Routes = [
   {
     canActivate: [toolsGuard],
     loadChildren: () =>
-      import('./features/urls/urls.routes').then(
-        (m) => m.urlsRoutes,
-      ),
+      import('./integrations/urls').then((m) => m.routes),
     path: 'urls',
   },
   {

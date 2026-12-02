@@ -1,5 +1,5 @@
+import { loadUrlsConfig, type UrlsConfig } from '@urls/server';
 import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
 import * as z from 'zod';
 
 const booleanString = z
@@ -19,12 +19,6 @@ const csv = z
 const url = z.url().transform((v) => v.replace(/\/+$/, ''));
 
 const envSchema = z.object({
-  DATABASE_URL: z
-    .string()
-    .default('postgres://tools:tools@localhost:5433/tools'),
-  DB_MIGRATE_ON_BOOT: booleanString.optional(),
-  DB_MIGRATIONS_DIR: z.string().optional(),
-  HIT_RETENTION_DAYS: z.coerce.number().int().min(0).default(0),
   NG_ALLOWED_HOSTS: z.string().optional(),
   NODE_ENV: z.string().default('development'),
   OIDC_ADMIN_ROLES: csv,
@@ -34,34 +28,19 @@ const envSchema = z.object({
   OIDC_ISSUER: url.default('http://dex.localhost:5556/dex'),
   OIDC_JWKS_URL: z.url().optional(),
   PORT: z.coerce.number().int().positive().default(4100),
-  /** Public origin of the vanity host, e.g. https://s.uwacwy.org */
-  SHORT_BASE_URL: url.default('http://s.localhost:4100'),
-  /** Hostnames (no port) served by the public redirector. */
-  SHORT_HOSTS: csv,
   TOOLS_ADMIN_EMAILS: csv,
   TOOLS_EDITOR_EMAILS: csv,
   /** Trust X-Forwarded-* from a reverse proxy (rate limiting, scheme). */
   TRUST_PROXY: booleanString.optional(),
-  /** Where the short host's `/` redirects (e.g. the main website). */
-  URL_SHORTENER_ROOT_REDIRECT: z
-    .union([z.url(), z.literal('')])
-    .optional(),
 });
 
 export interface AppConfig {
   allowedHosts: string[];
-  databaseUrl: string;
-  /** Raw hits older than this many days are deleted; 0 keeps them. */
-  hitRetentionDays: number;
-  migrateOnBoot: boolean;
-  migrationsDir: string;
   oidc: OidcConfig;
   port: number;
   production: boolean;
-  rootRedirect: string | undefined;
-  shortBaseUrl: string;
-  shortHosts: string[];
   trustProxy: boolean;
+  urls: UrlsConfig;
 }
 
 export interface OidcConfig {
@@ -98,11 +77,6 @@ export function loadConfig(
     env === process.env ? process.env : env,
   );
   const production = parsed.NODE_ENV === 'production';
-  const shortHosts = (
-    parsed.SHORT_HOSTS.length
-      ? parsed.SHORT_HOSTS
-      : [new URL(parsed.SHORT_BASE_URL).hostname]
-  ).map((h) => h.toLowerCase());
   const lower = (list: string[]) =>
     list.map((e) => e.toLowerCase());
 
@@ -111,12 +85,6 @@ export function loadConfig(
       .split(',')
       .map((h) => h.trim())
       .filter(Boolean),
-    databaseUrl: parsed.DATABASE_URL,
-    hitRetentionDays: parsed.HIT_RETENTION_DAYS,
-    migrateOnBoot: parsed.DB_MIGRATE_ON_BOOT ?? !production,
-    migrationsDir: resolve(
-      parsed.DB_MIGRATIONS_DIR ?? 'apps/tools/drizzle',
-    ),
     oidc: {
       adminRoles: parsed.OIDC_ADMIN_ROLES,
       audience: parsed.OIDC_AUDIENCE ?? parsed.OIDC_CLIENT_ID,
@@ -138,10 +106,7 @@ export function loadConfig(
     },
     port: parsed.PORT,
     production,
-    rootRedirect:
-      parsed.URL_SHORTENER_ROOT_REDIRECT || undefined,
-    shortBaseUrl: parsed.SHORT_BASE_URL,
-    shortHosts,
     trustProxy: parsed.TRUST_PROXY ?? false,
+    urls: loadUrlsConfig(env),
   };
 }

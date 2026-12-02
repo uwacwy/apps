@@ -5,6 +5,7 @@ import {
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 import fastifyStatic from '@fastify/static';
+import { loadRedirectConfig } from '@urls/redirect-server';
 import Fastify, { type FastifyInstance } from 'fastify';
 import {
   serializerCompiler,
@@ -16,11 +17,8 @@ import { join } from 'node:path';
 import { loadConfig } from './api/config';
 import { apiPlugin } from './api/plugins/api.plugin';
 import { oidcWorkerRoutes } from './api/routes/oidc-worker.route';
-import {
-  hostPattern,
-  shortRoutes,
-} from './api/routes/short.route';
 import { createServices } from './api/services';
+import { startServers } from './server-runtime';
 
 const browserDistFolder = join(
   import.meta.dirname,
@@ -32,8 +30,6 @@ const angularApp = new AngularNodeAppEngine({
   allowedHosts: config.allowedHosts,
 });
 
-const HOUR_MS = 3_600_000;
-
 function buildApp(): FastifyInstance {
   const app = Fastify({
     logger: { level: config.production ? 'info' : 'debug' },
@@ -43,41 +39,11 @@ function buildApp(): FastifyInstance {
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
 
-  const shortHost = hostPattern(config.shortHosts);
-
   void app.register(async (root) => {
     const services = await createServices(config, root.log);
-    let pruneTimer: NodeJS.Timeout | undefined;
-    if (config.hitRetentionDays > 0) {
-      const prune = () =>
-        services.redirects
-          .prune(config.hitRetentionDays)
-          .catch((error: unknown) => {
-            root.log.error(error);
-          });
-      void prune();
-      pruneTimer = setInterval(prune, 24 * HOUR_MS);
-      pruneTimer.unref();
-    }
     root.addHook('onClose', async () => {
-      clearInterval(pruneTimer);
-      await services.database.close();
+      await services.urls.close();
     });
-
-    // The short host serves only the redirector, never the admin app.
-    root.addHook('onRequest', (request, reply, done) => {
-      if (
-        shortHost.test(request.headers.host ?? '') &&
-        (request.url.startsWith('/api/') ||
-          request.url.startsWith('/OidcTrustedDomains'))
-      ) {
-        void reply.code(404).send('Not found');
-        return;
-      }
-      done();
-    });
-
-    await root.register(shortRoutes, { services });
     await root.register(apiPlugin, { prefix: '/api', services });
     await root.register(oidcWorkerRoutes, { services });
 
@@ -96,12 +62,6 @@ function buildApp(): FastifyInstance {
     });
 
     root.setNotFoundHandler(async (request, reply) => {
-      if (shortHost.test(request.hostname)) {
-        return reply
-          .code(404)
-          .type('text/plain; charset=utf-8')
-          .send('This short link does not exist.');
-      }
       if (
         request.method !== 'GET' &&
         request.method !== 'HEAD'
@@ -122,26 +82,42 @@ function buildApp(): FastifyInstance {
   return app;
 }
 
-const app = buildApp();
+const adminApp = buildApp();
 
 if (isMainModule(import.meta.url) || process.env['pm_id']) {
-  app
-    .listen({ host: '0.0.0.0', port: config.port })
-    .catch((error: unknown) => {
-      app.log.fatal(error);
-      process.exit(1);
+  void (async () => {
+    const publicConfig = loadRedirectConfig({
+      ...process.env,
+      PORT: process.env['PUBLIC_PORT'] ?? '4101',
     });
-  for (const signal of ['SIGINT', 'SIGTERM'] as const) {
-    process.once(signal, () => {
-      void app.close().then(() => process.exit(0));
-    });
-  }
+    const { close } = await startServers(
+      adminApp,
+      config.port,
+      publicConfig,
+    );
+    let closing = false;
+    for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+      process.once(signal, () => {
+        if (closing) {
+          return;
+        }
+        closing = true;
+        void close().catch((error: unknown) => {
+          adminApp.log.error(error);
+          process.exitCode = 1;
+        });
+      });
+    }
+  })().catch((error: unknown) => {
+    adminApp.log.fatal(error);
+    process.exitCode = 1;
+  });
 }
 
 /** Request handler used by the Angular CLI (dev-server and build). */
 export const reqHandler = createNodeRequestHandler(
   async (req, res) => {
-    await app.ready();
-    app.server.emit('request', req, res);
+    await adminApp.ready();
+    adminApp.server.emit('request', req, res);
   },
 );

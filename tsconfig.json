@@ -9,6 +9,15 @@
     "paths": {
       "@donate/shared/*": ["./apps/donate/src/shared/*"],
       "@tools/shared/*": ["./apps/tools/src/shared/*"],
+      "@urls/client": ["./tools/urls/client/index.ts"],
+      "@urls/server": ["./tools/urls/server/index.ts"],
+      "@urls/redirect-server": [
+        "./tools/urls/redirect-server/index.ts"
+      ],
+      "@urls/server-shared": [
+        "./tools/urls/server-shared/index.ts"
+      ],
+      "@urls/shared": ["./tools/urls/shared/index.ts"],
       "@uwacwy/ui/*": ["./projects/ui/src/*"]
     },
     "noImplicitOverride": true,

@@ -12,14 +12,17 @@ RUN npm prune --omit=dev --ignore-scripts
 
 FROM node:24-slim AS runtime
 ENV NODE_ENV=production \
-    PORT=4100 \
+    PORT=8080 \
+    PUBLIC_PORT=8181 \
+    DB_MIGRATE_ON_BOOT=true \
     DB_MIGRATIONS_DIR=/app/drizzle
 WORKDIR /app
 COPY --from=build /repo/node_modules ./node_modules
 COPY --from=build /repo/dist/tools ./dist/tools
-COPY --from=build /repo/apps/tools/drizzle ./drizzle
+COPY --from=build /repo/tools/urls/server-shared/db/migrations ./drizzle
 USER node
-EXPOSE 4100
+EXPOSE 8080 8181
+COPY apps/tools/healthcheck.mjs ./healthcheck.mjs
 HEALTHCHECK --interval=15s --timeout=3s --start-period=20s \
-  CMD node -e "fetch('http://127.0.0.1:'+process.env.PORT+'/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
+  CMD node healthcheck.mjs
 CMD ["node", "dist/tools/server/server.mjs"]
