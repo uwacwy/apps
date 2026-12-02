@@ -18,10 +18,10 @@ let nextId = 0;
   template: `
     <button
       class="button"
+      type="button"
       [class.button--danger]="danger()"
       [class.button--secondary]="!danger()"
       [disabled]="disabled()"
-      type="button"
       (click)="open()"
     >
       <ng-content />

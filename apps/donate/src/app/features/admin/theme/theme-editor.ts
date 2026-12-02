@@ -17,9 +17,9 @@ import {
   parseHexColor,
   REQUIRED_CONTRAST_PAIRS,
 } from '@donate/shared/theme';
+import { ConfirmButton } from '@uwacwy/ui/confirm-button';
 
 import { apiErrorMessage } from '../../../api/api-error';
-import { ConfirmButton } from '../../../ui/confirm-button';
 import { ColorEditor } from './color-editor';
 import {
   buildThemeCss,

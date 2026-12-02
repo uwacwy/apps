@@ -1,0 +1,42 @@
+<a class="skip-link" href="#main" (click)="skipToMain($event)">
+  Skip to main content
+</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__brand" routerLink="/">
+      <img
+        alt="United Way of Albany County"
+        class="site-header__logo"
+        height="48"
+        ngSrc="/logo.svg"
+        priority
+        width="48"
+      />
+      <span class="site-header__name">Tools</span>
+    </a>
+    @if (auth.me(); as me) {
+      @if (me.role) {
+        <nav aria-label="Tools" class="site-header__nav">
+          <a routerLink="/urls" routerLinkActive="is-active">
+            Short links
+          </a>
+        </nav>
+      }
+      <div class="site-header__user">
+        <span>{{ me.name ?? me.email }}</span>
+        <button
+          class="button button--secondary"
+          type="button"
+          (click)="signOut()"
+        >
+          Sign out
+        </button>
+      </div>
+    }
+  </div>
+</header>
+
+<main #main id="main" tabindex="-1">
+  <router-outlet />
+</main>

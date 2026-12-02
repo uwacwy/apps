@@ -1,17 +1,20 @@
-import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
-
 import {
   AA_NORMAL_TEXT,
   contrastRatio,
   REQUIRED_CONTRAST_PAIRS,
-} from './contrast';
+} from '@uwacwy/ui/contrast';
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
 import { DEFAULT_THEME } from './tokens';
 
 describe('DEFAULT_THEME', () => {
-  it('matches src/styles/_tokens.scss', () => {
+  it('matches projects/ui/styles/_tokens.scss', () => {
     const scss = readFileSync(
-      new URL('../../styles/_tokens.scss', import.meta.url),
+      new URL(
+        '../../../../../projects/ui/styles/_tokens.scss',
+        import.meta.url,
+      ),
       'utf8',
     );
     const declared = Object.fromEntries(

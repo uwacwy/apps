@@ -19,6 +19,8 @@ The broker:
   (`admin@example.org`).
 - Registers the public `donate` client with redirect URIs for
   ports 4200 (`ng serve`), 4000 (`serve:ssr`) and 4300 (Playwright).
+- Registers the public `tools` client (ports 4100 and 4400) and the
+  `editor@example.org` user (same password as the admin) for the tools app.
 
 The partner has the static users `jane.doe@example.edu` and
 `john.smith@example.edu`, and a `donate-broker` client whose redirect

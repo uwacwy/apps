@@ -1,10 +1,10 @@
 {
   "servers": {
-    "angular-cli": {
+    "Angular": {
       "command": "npx",
       "args": ["-y", "@angular/cli", "mcp"]
     },
-    "refactor-typescript": {
+    "TypeScript": {
       "command": "npx",
       "args": ["-y", "mcp-refactor-typescript"]
     }

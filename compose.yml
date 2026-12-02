@@ -27,6 +27,22 @@ services:
       timeout: 3s
       retries: 20
 
+  tools-postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: tools
+      POSTGRES_PASSWORD: tools
+      POSTGRES_DB: tools
+    ports:
+      - '${TOOLS_POSTGRES_PORT:-5433}:5432'
+    volumes:
+      - tools-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U tools -d tools']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
   dex:
     image: ghcr.io/dexidp/dex:v2.44.0
     command: ['dex', 'serve', '/etc/dex/config.yaml']
@@ -87,6 +103,29 @@ services:
       postgres:
         condition: service_healthy
 
+  tools:
+    profiles: [app]
+    build:
+      context: .
+      dockerfile: apps/tools/Dockerfile
+    environment:
+      PORT: 4100
+      DATABASE_URL: postgres://tools:tools@tools-postgres:5432/tools
+      DB_MIGRATE_ON_BOOT: 'true'
+      NG_ALLOWED_HOSTS: localhost
+      OIDC_ISSUER: http://dex.localhost:5556/dex
+      OIDC_CLIENT_ID: tools
+      TOOLS_ADMIN_EMAILS: ${TOOLS_ADMIN_EMAILS:-admin@example.org}
+      SHORT_HOSTS: s.localhost
+      SHORT_BASE_URL: http://s.localhost:4100
+      URL_SHORTENER_ROOT_REDIRECT: ${URL_SHORTENER_ROOT_REDIRECT:-}
+    ports:
+      - '4100:4100'
+    depends_on:
+      tools-postgres:
+        condition: service_healthy
+
 volumes:
   postgres-data:
+  tools-postgres-data:
   app-data:

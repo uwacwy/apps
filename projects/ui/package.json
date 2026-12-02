@@ -1,0 +1,6 @@
+{
+  "name": "@uwacwy/ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared United Way styles, accessibility primitives, and form helpers."
+}

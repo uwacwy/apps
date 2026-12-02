@@ -1,2 +1,2 @@
-export * from './contrast';
 export * from './tokens';
+export * from '@uwacwy/ui/contrast';

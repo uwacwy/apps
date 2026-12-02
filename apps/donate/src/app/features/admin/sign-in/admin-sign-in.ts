@@ -17,6 +17,9 @@ import {
 } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
 import { RESERVED_SLUGS } from '@donate/shared/org';
+import { ErrorSummary } from '@uwacwy/ui/error-summary';
+import { FieldA11y } from '@uwacwy/ui/field-a11y';
+import { FieldErrors } from '@uwacwy/ui/field-errors';
 import { firstValueFrom } from 'rxjs';
 
 import { ApiClient } from '../../../api/api-client';
@@ -27,9 +30,6 @@ import {
 import { AuthService } from '../../../core/auth/auth.service';
 import { safeReturnTo } from '../../../core/auth/return-to';
 import { BrandService } from '../../../core/brand.service';
-import { ErrorSummary } from '../../../ui/error-summary';
-import { FieldA11y } from '../../../ui/field-a11y';
-import { FieldErrors } from '../../../ui/field-errors';
 import { adminTitle } from '../admin-page';
 
 @Component({

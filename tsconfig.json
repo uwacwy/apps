@@ -7,7 +7,9 @@
     "exactOptionalPropertyTypes": true,
     "noUncheckedIndexedAccess": true,
     "paths": {
-      "@donate/shared/*": ["./apps/donate/src/shared/*"]
+      "@donate/shared/*": ["./apps/donate/src/shared/*"],
+      "@tools/shared/*": ["./apps/tools/src/shared/*"],
+      "@uwacwy/ui/*": ["./projects/ui/src/*"]
     },
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
@@ -32,6 +34,12 @@
     },
     {
       "path": "./apps/donate/tsconfig.spec.json"
+    },
+    {
+      "path": "./apps/tools/tsconfig.app.json"
+    },
+    {
+      "path": "./apps/tools/tsconfig.spec.json"
     }
   ]
 }

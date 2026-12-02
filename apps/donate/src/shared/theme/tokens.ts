@@ -1,6 +1,6 @@
 /**
  * Default semantic theme tokens (United Way Brand Guidelines v1.4 palette).
- * Mirrored in `src/styles/_tokens.scss`; a unit test keeps them in sync.
+ * Mirrored in `projects/ui/styles/_tokens.scss`; a unit test keeps them in sync.
  * Used server-side to contrast-check organization overrides.
  */
 export const DEFAULT_THEME: Readonly<Record<string, string>> = {

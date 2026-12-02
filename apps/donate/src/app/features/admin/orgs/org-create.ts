@@ -17,15 +17,15 @@ import {
 } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { RESERVED_SLUGS } from '@donate/shared/org';
+import { ErrorSummary } from '@uwacwy/ui/error-summary';
+import { FieldA11y } from '@uwacwy/ui/field-a11y';
+import { FieldErrors } from '@uwacwy/ui/field-errors';
 
 import { AdminApi } from '../../../api/admin-api';
 import {
   apiErrorMessage,
   apiErrorStatus,
 } from '../../../api/api-error';
-import { ErrorSummary } from '../../../ui/error-summary';
-import { FieldA11y } from '../../../ui/field-a11y';
-import { FieldErrors } from '../../../ui/field-errors';
 import { adminTitle } from '../admin-page';
 
 export const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]{0,62}$/;

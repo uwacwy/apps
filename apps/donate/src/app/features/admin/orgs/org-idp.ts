@@ -21,13 +21,13 @@ import {
   type Idp,
   type IdpTestResult,
 } from '@donate/shared/idp';
+import { ConfirmButton } from '@uwacwy/ui/confirm-button';
+import { ErrorSummary } from '@uwacwy/ui/error-summary';
+import { FieldA11y } from '@uwacwy/ui/field-a11y';
+import { FieldErrors } from '@uwacwy/ui/field-errors';
 
 import { AdminApi } from '../../../api/admin-api';
 import { apiErrorMessage } from '../../../api/api-error';
-import { ConfirmButton } from '../../../ui/confirm-button';
-import { ErrorSummary } from '../../../ui/error-summary';
-import { FieldA11y } from '../../../ui/field-a11y';
-import { FieldErrors } from '../../../ui/field-errors';
 import { adminTitle } from '../admin-page';
 import { OrgContext } from './org-context';
 

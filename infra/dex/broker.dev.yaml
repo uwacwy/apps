@@ -20,6 +20,9 @@ web:
   allowedOrigins:
     - http://localhost:4200
     - http://localhost:4000
+    # tools app (ng serve / serve:ssr:tools) and its Playwright port
+    - http://localhost:4100
+    - http://localhost:4400
     # Playwright (apps/donate/playwright.config.mjs)
     - http://localhost:4300
 
@@ -45,6 +48,15 @@ staticClients:
       - http://localhost:4000/auth/silent-callback
       - http://localhost:4300/auth/callback
 
+  # tools: staff-only internal tools (apps/tools).
+  - id: tools
+    name: Tools
+    public: true
+    redirectURIs:
+      - http://localhost:4100/auth/callback
+      - http://localhost:4100/auth/silent-callback
+      - http://localhost:4400/auth/callback
+
 # "Local connector": platform administrators for development.
 # Password for every user below is "password".
 enablePasswordDB: true
@@ -53,6 +65,11 @@ staticPasswords:
     hash: $2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W
     username: admin
     userID: 2b6f6a3e-5c1d-4b0e-9f43-6a3d2d7c0a01
+  # Tools app editor (see TOOLS_EDITOR_EMAILS in .env.example).
+  - email: editor@example.org
+    hash: $2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W
+    username: editor
+    userID: 7c1e2d9a-3f40-4e8b-a5d6-1b9f0c4e8d12
 
 # Partner directories (e.g. example-university -> dex-partner) are NOT
 # declared here: static connectors cannot be changed through the gRPC API.

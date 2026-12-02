@@ -7,6 +7,12 @@ export default defineConfig({
   resolve: {
     alias: [
       {
+        find: /^@uwacwy\/ui\/(.*)$/,
+        replacement: fileURLToPath(
+          new URL('../../projects/ui/src/$1', import.meta.url),
+        ),
+      },
+      {
         find: /^@donate\/shared\/(.*)$/,
         replacement: fileURLToPath(
           new URL('./src/shared/$1', import.meta.url),

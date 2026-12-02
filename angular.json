@@ -24,6 +24,9 @@
             "browser": "apps/donate/src/main.ts",
             "tsConfig": "apps/donate/tsconfig.app.json",
             "inlineStyleLanguage": "scss",
+            "stylePreprocessorOptions": {
+              "includePaths": ["projects/ui"]
+            },
             "assets": [
               {
                 "glob": "**/*",
@@ -136,6 +139,123 @@
       },
       "i18n": {
         "sourceLocale": "en-US"
+      }
+    },
+    "tools": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "apps/tools",
+      "sourceRoot": "apps/tools/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "apps/tools/src/main.ts",
+            "tsConfig": "apps/tools/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "stylePreprocessorOptions": {
+              "includePaths": ["projects/ui"]
+            },
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "apps/tools/public"
+              },
+              {
+                "glob": "OidcServiceWorker.js",
+                "input": "node_modules/@axa-fr/oidc-client-service-worker/dist",
+                "output": "/"
+              }
+            ],
+            "styles": [
+              "@fontsource-variable/antonio/index.css",
+              "@fontsource/palanquin/400.css",
+              "@fontsource/palanquin/600.css",
+              "@fontsource/palanquin/700.css",
+              "apps/tools/src/styles.scss"
+            ],
+            "server": "apps/tools/src/main.server.ts",
+            "outputMode": "server",
+            "security": {
+              "allowedHosts": []
+            },
+            "ssr": {
+              "entry": "apps/tools/src/server.ts"
+            },
+            "externalDependencies": ["sharp", "pg", "pg-native"],
+            "polyfills": ["@angular/localize/init"]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 4100
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "tools:build:production"
+            },
+            "development": {
+              "buildTarget": "tools:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "apps/tools/tsconfig.spec.json",
+            "include": ["**/*.spec.ts"]
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "apps/tools/**/*.ts",
+              "apps/tools/**/*.html"
+            ],
+            "eslintConfig": "apps/tools/eslint.config.mjs"
+          }
+        },
+        "lint:typed": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "apps/tools/**/*.ts",
+              "apps/tools/**/*.html"
+            ],
+            "eslintConfig": "apps/tools/eslint.config.typed.mjs"
+          }
+        }
       }
     }
   }
