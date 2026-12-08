@@ -1,21 +1,41 @@
 import { DatePipe } from '@angular/common';
 import {
   Component,
+  computed,
   inject,
   resource,
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { QR_DEFAULTS } from '@urls/shared';
 import { firstValueFrom } from 'rxjs';
 
 import { URLS_HOST } from '../../integration';
+import { QrClipboard } from '../../services/qr-clipboard';
 import { UrlsApiClient } from '../../services/urls-api-client';
+import {
+  type AsyncAction,
+  LabeledButtonGroup,
+} from '../link-detail/labeled-action-group';
+import {
+  type QrFormat,
+  qrImagePath,
+  type QrRenderOptions,
+} from '../link-detail/qr-design';
 
 const PAGE_SIZE = 25;
+const DEFAULT_OPTIONS: QrRenderOptions = {
+  bg: QR_DEFAULTS.bg,
+  ecc: QR_DEFAULTS.ecc,
+  fg: QR_DEFAULTS.fg,
+  margin: QR_DEFAULTS.margin,
+  scale: null,
+};
+const copying = { busy: 'Copying', done: 'Copied' };
 type Sort = 'created' | 'hits' | 'slug' | 'title';
 
 @Component({
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, LabeledButtonGroup, RouterLink],
   selector: 'app-link-list',
   styles: `
     .filters {
@@ -48,6 +68,12 @@ type Sort = 'created' | 'hits' | 'slug' | 'title';
       overflow: hidden;
       position: absolute;
       width: 1px;
+    }
+    .text-end {
+      text-align: end;
+    }
+    .nowrap {
+      white-space: nowrap;
     }
   `,
   template: `
@@ -116,10 +142,10 @@ type Sort = 'created' | 'hits' | 'slug' | 'title';
             <thead>
               <tr>
                 <th scope="col">Link</th>
-                <th scope="col">Destination</th>
                 <th scope="col">Clicks</th>
                 <th scope="col">Scans</th>
                 <th scope="col">Created</th>
+                <th scope="col">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -130,17 +156,26 @@ type Sort = 'created' | 'hits' | 'slug' | 'title';
                       {{ link.title || link.slug }}
                     </a>
                     <div>
-                      <code>{{ link.slug }}</code>
+                      <code
+                        >{{ link.slug }}&nbsp;{{ '→' }}&nbsp;{{
+                          link.targetUrl
+                        }}</code
+                      >
                       @if (link.disabled) {
                         (disabled)
                       }
                     </div>
                   </th>
-                  <td class="target">{{ link.targetUrl }}</td>
                   <td>{{ link.hits.link }}</td>
                   <td>{{ link.hits.qr }}</td>
                   <td>
                     {{ link.createdAt | date: 'mediumDate' }}
+                  </td>
+                  <td class="text-end nowrap">
+                    <app-labeled-action-group
+                      [actions]="copyActions(link.slug)"
+                      [label]="'Copy'"
+                    />
                   </td>
                 </tr>
               }
@@ -170,10 +205,12 @@ type Sort = 'created' | 'hits' | 'slug' | 'title';
       } @else {
         <p role="status">Loading…</p>
       }
+      <p role="status">{{ clipboard.message() }}</p>
     </div>
   `,
 })
 export class LinkList {
+  protected readonly clipboard = inject(QrClipboard);
   protected readonly links = resource({
     loader: ({ params }) =>
       firstValueFrom(this.api.listLinks(params)),
@@ -187,14 +224,54 @@ export class LinkList {
   });
   protected readonly mine = signal(false);
   protected readonly offset = signal(0);
+  private readonly config = resource({
+    loader: () => this.host.loadConfig(),
+  });
+  /** Short-host origin without a trailing slash. */
+  protected readonly origin = computed(() =>
+    this.config.hasValue()
+      ? this.config.value().shortBaseUrl.replace(/\/+$/, '')
+      : '',
+  );
   protected readonly pageSize = PAGE_SIZE;
   protected readonly q = signal('');
   protected readonly sort = signal<Sort>('created');
   private readonly api = inject(UrlsApiClient);
   private debounce: ReturnType<typeof setTimeout> | undefined;
+  private readonly host = inject(URLS_HOST);
 
   constructor() {
-    inject(URLS_HOST).setPageTitle('Short links');
+    this.host.setPageTitle('Short links');
+  }
+
+  protected copyActions(
+    slug: string,
+  ): Record<string, AsyncAction> {
+    const copyQr =
+      (format: QrFormat): AsyncAction =>
+      ({ statuses }) =>
+        statuses(
+          () =>
+            this.clipboard.copyImage(
+              qrImagePath(slug, format, DEFAULT_OPTIONS),
+              format,
+            ),
+          copying,
+          200,
+        );
+    return {
+      'Short Link': ({ statuses }) =>
+        statuses(
+          () =>
+            this.clipboard.copyText(`${this.origin()}/${slug}`),
+          copying,
+          200,
+        ),
+
+      SVG: copyQr('svg'),
+      // eslint-disable-next-line perfectionist/sort-objects
+      PNG: copyQr('png'),
+    };
   }
 
   protected setMine(value: boolean): void {

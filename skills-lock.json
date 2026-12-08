@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "angular-developer": {
+      "commit": "784b990b038ce0a6bb3ca6630bfe09f605c007f7",
+      "computedHash": "900bf1e588493bff4fd75d385820906c48a5f18ef0b7e11e0b53d23f3ccc0a86",
+      "skillPath": "angular-developer/SKILL.md",
+      "source": "angular/skills",
+      "sourceType": "github"
+    },
+    "angular-testing": {
+      "commit": "e100a6478ccfb47b1d9505a783959e7d0e317bca",
+      "computedHash": "8834f1fa15778161449cbc8920e75ac660625968ff635d3c4c4b1b6ca508bc04",
+      "skillPath": "skills/angular-testing/SKILL.md",
+      "source": "marmicode/skills",
+      "sourceType": "github"
+    },
+    "fastify-best-practise": {
+      "commit": "374e800d6198b582157f27f6b89593acecc51a63",
+      "computedHash": "c3483a02438afc4687355eaff4776301db07639a3decc37c548596091be372ba",
+      "skillPath": "skills/fastify-best-practise/SKILL.md",
+      "source": "TheCodePace/fastify-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

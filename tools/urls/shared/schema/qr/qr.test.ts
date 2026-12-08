@@ -62,6 +62,19 @@ describe('qrQuerySchema', () => {
     expect(parsed.size).toBe(2048);
   });
 
+  it('leaves scale unset unless given, and clamps it to 1-10', () => {
+    expect(qrQuerySchema.parse({}).scale).toBeUndefined();
+    expect(
+      qrQuerySchema.parse({ scale: '' }).scale,
+    ).toBeUndefined();
+    expect(qrQuerySchema.parse({ scale: '6' }).scale).toBe(6);
+    expect(qrQuerySchema.parse({ scale: '0' }).scale).toBe(1);
+    expect(qrQuerySchema.parse({ scale: '11' }).scale).toBe(10);
+    expect(
+      qrQuerySchema.safeParse({ scale: '2.5' }).success,
+    ).toBe(false);
+  });
+
   it('rejects invalid colors', () => {
     expect(qrQuerySchema.safeParse({ fg: 'red;' }).success).toBe(
       false,

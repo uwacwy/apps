@@ -217,7 +217,8 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "port": 4100
+            "port": 4100,
+            "host": "localhost"
           },
           "configurations": {
             "production": {
@@ -235,7 +236,7 @@
             "tsConfig": "apps/tools/tsconfig.spec.json",
             "include": [
               "**/*.spec.ts",
-              "../../tools/urls/client/**/*.spec.ts"
+              "../../../tools/urls/client/**/*.spec.ts"
             ]
           }
         },

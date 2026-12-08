@@ -20,6 +20,9 @@ export const QR_DEFAULTS = {
 
 export const QR_MIN_MARGIN = 0;
 export const QR_MAX_MARGIN = 16;
+/** Pixels per module, when set explicitly instead of fitting `size`. */
+export const QR_MIN_SCALE = 1;
+export const QR_MAX_SCALE = 10;
 export const QR_MIN_SIZE = 128;
 export const QR_MAX_SIZE = 2048;
 
@@ -36,6 +39,12 @@ export function normalizeHexColor(value: string): null | string {
     digits.length === 3 ? digits.replace(/./g, '$&$&') : digits;
   return `#${full}`;
 }
+
+/** Treats a blank parameter as absent instead of coercing it to zero. */
+const blankAsUndefined = (value: unknown) =>
+  typeof value === 'string' && value.trim() === ''
+    ? undefined
+    : value;
 
 const colorParam = z.string().transform((value, ctx) => {
   const color = normalizeHexColor(value);
@@ -61,11 +70,7 @@ export const qrQuerySchema = z.object({
     .default(QR_DEFAULTS.ecc),
   fg: colorParam.default(QR_DEFAULTS.fg),
   margin: z.preprocess(
-    // Keep the default for a blank parameter instead of coercing it to zero.
-    (value) =>
-      typeof value === 'string' && value.trim() === ''
-        ? undefined
-        : value,
+    blankAsUndefined,
     z.coerce
       .number()
       .int()
@@ -73,6 +78,17 @@ export const qrQuerySchema = z.object({
         Math.min(QR_MAX_MARGIN, Math.max(QR_MIN_MARGIN, v)),
       )
       .default(QR_DEFAULTS.margin),
+  ),
+  // Overrides `size`: the image is exactly this many pixels per module.
+  scale: z.preprocess(
+    blankAsUndefined,
+    z.coerce
+      .number()
+      .int()
+      .transform((v) =>
+        Math.min(QR_MAX_SCALE, Math.max(QR_MIN_SCALE, v)),
+      )
+      .optional(),
   ),
   size: z.coerce
     .number()
