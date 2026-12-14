@@ -27,6 +27,7 @@ const envSchema = z.object({
   OIDC_EDITOR_ROLES: csv,
   OIDC_ISSUER: url.default('http://dex.localhost:5556/dex'),
   OIDC_JWKS_URL: z.url().optional(),
+  OIDC_TRUSTED_ORIGINS: csv,
   TOOLS_ADMIN_EMAILS: csv,
   TOOLS_EDITOR_EMAILS: csv,
   TOOLS_PORT: z.coerce.number().int().positive().default(4000),
@@ -57,6 +58,8 @@ export interface OidcConfig {
   emailEditors: string[];
   issuer: string;
   jwksUrl: string;
+  /** Extra origins the OIDC service worker may call (e.g. userinfo). */
+  trustedOrigins: string[];
 }
 
 // The repository-root `.env` belongs to the donate app (its DATABASE_URL,
@@ -110,6 +113,7 @@ export function loadConfig(
       issuer: parsed.OIDC_ISSUER,
       jwksUrl:
         parsed.OIDC_JWKS_URL ?? `${parsed.OIDC_ISSUER}/keys`,
+      trustedOrigins: parsed.OIDC_TRUSTED_ORIGINS,
     },
     port: parsed.TOOLS_PORT,
     production,
