@@ -37,3 +37,66 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  deploy:
+    if: startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, '-')
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Require a stable semantic version tag
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+            echo "Not a stable semantic version tag: $GITHUB_REF_NAME" >&2
+            exit 1
+          }
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Deploy configured tools image
+        env:
+          DEPLOY_DOCUMENT: ${{ vars.AWS_DEPLOY_DOCUMENT }}
+          INSTANCE_ID: ${{ vars.AWS_DEPLOY_INSTANCE_ID }}
+        run: |
+          command_id=$(aws ssm send-command \
+            --document-name "$DEPLOY_DOCUMENT" \
+            --instance-ids "$INSTANCE_ID" \
+            --comment "Deploy tools image for $GITHUB_REF_NAME" \
+            --query 'Command.CommandId' --output text)
+          echo "SSM command: $command_id"
+
+          status=Pending
+          for attempt in $(seq 1 220); do
+            status=$(aws ssm get-command-invocation --command-id "$command_id" \
+              --instance-id "$INSTANCE_ID" --query Status --output text 2>/dev/null || true)
+            case "$status" in
+              Success) break ;;
+              Failed|TimedOut|Cancelled|Cancelling)
+                aws ssm get-command-invocation --command-id "$command_id" \
+                  --instance-id "$INSTANCE_ID" --query StandardErrorContent --output text
+                exit 1
+                ;;
+            esac
+            sleep 4
+          done
+          if [[ "$status" != Success ]]; then
+            echo "SSM deployment did not complete successfully (status: $status)." >&2
+            exit 1
+          fi
+          aws ssm get-command-invocation --command-id "$command_id" \
+            --instance-id "$INSTANCE_ID" --query StandardOutputContent --output text
+
+      - name: Verify both public listeners
+        env:
+          TOOLS_URL: ${{ vars.TOOLS_SITE_URL }}
+          REDIRECTOR_URL: ${{ vars.REDIRECTOR_SITE_URL }}
+        run: |
+          curl --fail --silent --show-error --retry 12 --retry-delay 5 --retry-connrefused \
+            "$TOOLS_URL/api/health"
+          curl --fail --silent --show-error --retry 12 --retry-delay 5 --retry-connrefused \
+            "$REDIRECTOR_URL/health"
