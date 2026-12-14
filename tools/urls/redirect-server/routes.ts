@@ -10,7 +10,6 @@ import {
   parseQrFile,
   type QrServices,
   sendQr,
-  UrlsError,
 } from '@urls/server-shared';
 
 export interface RedirectServices {
@@ -39,8 +38,7 @@ export const redirectRoutes: FastifyPluginAsync<{
   });
 
   app.setErrorHandler((error, request, reply) => {
-    const status =
-      error instanceof UrlsError ? error.statusCode : 500;
+    const status = errorStatus(error);
     if (status >= 500) {
       request.log.error(error);
     }
@@ -133,4 +131,15 @@ export function hostPattern(hosts: string[]): RegExp {
     h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
   );
   return new RegExp(`^(?:${escaped.join('|')})(?::\\d+)?$`, 'i');
+}
+
+/** Keeps 4xx statuses (e.g. rate limiting) instead of masking them as 500. */
+function errorStatus(error: unknown): number {
+  const status =
+    typeof error === 'object' &&
+    error !== null &&
+    'statusCode' in error
+      ? Number(error.statusCode)
+      : 500;
+  return status >= 400 && status < 600 ? status : 500;
 }

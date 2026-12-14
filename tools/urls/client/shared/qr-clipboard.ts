@@ -5,7 +5,7 @@ import {
   signal,
 } from '@angular/core';
 
-import type { QrFormat } from '../pages/link-detail/qr-design';
+import type { QrFormat } from './qr-design';
 
 /**
  * Clipboard and download helpers that report results through one

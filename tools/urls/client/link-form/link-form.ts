@@ -10,8 +10,8 @@ import { Router, RouterLink } from '@angular/router';
 import { slugProblem, targetUrlSchema } from '@urls/shared';
 import { firstValueFrom } from 'rxjs';
 
-import { URLS_HOST } from '../../integration';
-import { UrlsApiClient } from '../../services/urls-api-client';
+import { URLS_HOST } from '../integration';
+import { UrlsApiClient } from '../shared/urls-api-client';
 
 @Component({
   imports: [RouterLink],

@@ -10,12 +10,12 @@ import {
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 
-import { URLS_HOST } from '../../integration';
-import { UrlsApiClient } from '../../services/urls-api-client';
-import { LinkStats } from './link-stats';
-import { LinkSummary } from './link-summary';
+import { URLS_HOST } from '../integration';
+import { UrlsApiClient } from '../shared/urls-api-client';
+import { LinkStats } from './link-stats/link-stats';
+import { LinkSummary } from './link-summary/link-summary';
 import { QrDesignState } from './qr-design-state';
-import { QrDesigner } from './qr-designer';
+import { QrDesigner } from './qr-designer/qr-designer';
 
 /** Loads a link and lays out its summary, QR designer and stats. */
 @Component({

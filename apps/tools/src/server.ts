@@ -5,7 +5,10 @@ import {
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 import fastifyStatic from '@fastify/static';
-import { loadRedirectConfig } from '@urls/redirect-server';
+import {
+  createRedirectApp,
+  loadRedirectConfig,
+} from '@urls/redirect-server';
 import Fastify, { type FastifyInstance } from 'fastify';
 import {
   serializerCompiler,
@@ -112,6 +115,34 @@ if (isMainModule(import.meta.url) || process.env['pm_id']) {
     adminApp.log.fatal(error);
     process.exitCode = 1;
   });
+}
+
+/**
+ * `ng serve` only mounts `reqHandler` on the dev-server port, so the public
+ * redirector gets its own listener on PUBLIC_PORT.
+ */
+function startDevRedirector() {
+  const publicConfig = loadRedirectConfig({
+    ...process.env,
+    PORT: process.env['PUBLIC_PORT'] ?? '4101',
+  });
+  void (async () => {
+    const publicApp = await createRedirectApp(publicConfig);
+    await publicApp.listen({
+      host: '0.0.0.0',
+      port: publicConfig.port,
+    });
+  })().catch((error: unknown) => {
+    adminApp.log.error(error, 'Dev redirector failed to start');
+  });
+}
+
+if (
+  process.env['NG_DEV_REDIRECTOR'] !== '0' &&
+  !isMainModule(import.meta.url) &&
+  !process.env['pm_id']
+) {
+  startDevRedirector();
 }
 
 /** Request handler used by the Angular CLI (dev-server and build). */

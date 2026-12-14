@@ -1,5 +1,5 @@
 import type { FastifyRequest } from 'fastify';
-import type { FastifyPluginCallbackZod } from 'fastify-type-provider-zod';
+import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 
 import { sendQr } from '@urls/server-shared';
 import {
@@ -31,17 +31,22 @@ const idParams = z.object({
   id: z.coerce.number().int().positive(),
 });
 
-export const urlsApiPlugin: FastifyPluginCallbackZod<
+export const urlsApiPlugin: FastifyPluginAsyncZod<
   UrlsApiOptions
-> = (app, { authorize, errorSchema, services }, done) => {
+> = (app, { authorize, errorSchema, services }) => {
   const errors = {
     400: errorSchema,
     401: errorSchema,
     403: errorSchema,
     404: errorSchema,
   };
-  app.get<{ Params: { file: string } }>(
+  app.get(
     '/qr/:file',
+    {
+      schema: {
+        params: z.object({ file: z.string().max(256) }),
+      },
+    },
     (request, reply) =>
       sendQr(services.qr, request, reply, request.params.file),
   );
@@ -161,5 +166,5 @@ export const urlsApiPlugin: FastifyPluginCallbackZod<
       );
     },
   );
-  done();
+  return Promise.resolve();
 };

@@ -21,7 +21,7 @@ import {
   type QrFormat,
   qrImagePath,
   type QrRenderOptions,
-} from './qr-design';
+} from '../shared/qr-design';
 
 // metadata to build the form UI
 // goal: keep presentation, validation, etc all in one place

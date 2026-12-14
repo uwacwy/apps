@@ -9,16 +9,16 @@ import {
 } from '@angular/core';
 import { StatusIndicator } from '@uwacwy/ui/status-indicator';
 
-import type { QrFormat } from './qr-design';
+import type { QrFormat } from '../../shared/qr-design';
 
-import { QrClipboard } from '../../services/qr-clipboard';
 import {
   type AsyncAction,
   LabeledButtonGroup,
-} from './labeled-action-group';
-import { LinkOwnerActions } from './link-owner-actions';
-import { LINK_STATUS_LABELS, linkStatus } from './link-status';
-import { QrDesignState } from './qr-design-state';
+} from '../../shared/labeled-action-group/labeled-action-group';
+import { QrClipboard } from '../../shared/qr-clipboard';
+import { LinkOwnerActions } from '../link-owner-actions/link-owner-actions';
+import { LINK_STATUS_LABELS, linkStatus } from '../link-status';
+import { QrDesignState } from '../qr-design-state';
 
 const copying = { busy: 'Copying', done: 'Copied' };
 
@@ -101,7 +101,7 @@ const copying = { busy: 'Copying', done: 'Copied' };
             }
           }
         </app-status-indicator>
-        <code>{{ shortUrl() }}</code>
+        <code>https://uwacwy.org/{{ l.slug }}</code>
         <a
           class="button button--small button--secondary"
           target="_blank"
@@ -143,6 +143,8 @@ export class LinkSummary {
   readonly origin = input.required<string>();
 
   protected readonly shortUrl = computed(
+    // demo only
+    // () => `https://uwacwy.org/${this.link().slug}`,
     () => `${this.origin()}/${this.link().slug}`,
   );
   protected readonly copyActions = computed(

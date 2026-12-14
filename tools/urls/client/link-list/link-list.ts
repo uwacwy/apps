@@ -10,18 +10,18 @@ import { RouterLink } from '@angular/router';
 import { QR_DEFAULTS } from '@urls/shared';
 import { firstValueFrom } from 'rxjs';
 
-import { URLS_HOST } from '../../integration';
-import { QrClipboard } from '../../services/qr-clipboard';
-import { UrlsApiClient } from '../../services/urls-api-client';
+import { URLS_HOST } from '../integration';
 import {
   type AsyncAction,
   LabeledButtonGroup,
-} from '../link-detail/labeled-action-group';
+} from '../shared/labeled-action-group/labeled-action-group';
+import { QrClipboard } from '../shared/qr-clipboard';
 import {
   type QrFormat,
   qrImagePath,
   type QrRenderOptions,
-} from '../link-detail/qr-design';
+} from '../shared/qr-design';
+import { UrlsApiClient } from '../shared/urls-api-client';
 
 const PAGE_SIZE = 25;
 const DEFAULT_OPTIONS: QrRenderOptions = {

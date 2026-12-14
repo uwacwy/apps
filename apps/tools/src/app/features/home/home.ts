@@ -16,10 +16,11 @@ import { pageTitle } from '../../page-title';
       </p>
       <ul class="tool-list">
         <li>
-          <a routerLink="/urls">Short links and QR codes</a>
+          <a routerLink="/urls">URL Manager</a>
           <p>
-            Create trackable short links on the vanity host, and
-            scannable QR codes for them.
+            Shorten links and create QR custom codes for print
+            and social. Track clicks and scans to monitor
+            campaign performance.
           </p>
         </li>
       </ul>

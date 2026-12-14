@@ -37,7 +37,7 @@ export async function createRedirectApp(config: RedirectConfig) {
         .send('This short link does not exist.'),
     );
     await app.ready();
-    return await app;
+    return app;
   } catch (error) {
     await app.close();
     throw error;

@@ -1,7 +1,7 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
-import { UrlsApiClient } from '../../services/urls-api-client';
+import { UrlsApiClient } from '../../shared/urls-api-client';
 
 /** Edit and delete controls for a link the user may change. */
 @Component({

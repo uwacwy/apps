@@ -17,14 +17,14 @@ import {
 import { FieldA11y } from '@uwacwy/ui/field-a11y';
 import { FieldErrors } from '@uwacwy/ui/field-errors';
 
-import type { QrFormat } from './qr-design';
+import type { QrFormat } from '../../shared/qr-design';
 
-import { QrClipboard } from '../../services/qr-clipboard';
 import {
   type AsyncAction,
   LabeledButtonGroup,
-} from './labeled-action-group';
-import { QrDesignState } from './qr-design-state';
+} from '../../shared/labeled-action-group/labeled-action-group';
+import { QrClipboard } from '../../shared/qr-clipboard';
+import { QrDesignState } from '../qr-design-state';
 
 const copying = { busy: 'Copying', done: 'Copied' };
 const downloading = { busy: 'Downloading', done: 'Downloaded' };

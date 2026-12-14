@@ -40,9 +40,8 @@ The host loads one runtime environment for both apps. `PORT` controls admin,
 is the externally visible public origin, not the internal container address.
 Update existing local admin environment files from port 4100 to 4101.
 
-For Angular live reload, `ng serve tools` serves only admin through the CLI
-request handler. Run `npm run db:migrate:tools`, `npm run build:urls-redirect`,
-and `npm run serve:urls-redirect` separately for that workflow. The portable
+For Angular live reload, `ng serve tools` serves admin on :4100 through the CLI
+request handler and starts the redirector on :4101 (`PUBLIC_PORT`) in the same process. Set `NG_DEV_REDIRECTOR=0` to skip it. The portable
 standalone entry uses `PORT` (default 4101) and explicit environment variables;
 it does not load the admin environment file or run migrations.
 

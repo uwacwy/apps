@@ -22,7 +22,7 @@ import {
   Tooltip,
 } from 'chart.js';
 
-import { UrlsApiClient } from '../../services/urls-api-client';
+import { UrlsApiClient } from '../../shared/urls-api-client';
 
 Chart.register([
   BarController,
