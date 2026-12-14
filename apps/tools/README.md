@@ -169,6 +169,11 @@ allow-lists.
    `OIDC_JWKS_URL` to its `keys` endpoint, `OIDC_CLIENT_ID`, optionally
    `OIDC_AUDIENCE`, `OIDC_ADMIN_ROLES=Tools.Admin`,
    `OIDC_EDITOR_ROLES=Tools.Editor`.
+   Azure AD also needs an exposed API scope (App registration → Expose an
+   API, application ID URI `api://<client-id>`, scope `Tools.Access`) and
+   `accessTokenAcceptedVersion: 2` in the manifest. Set
+   `OIDC_API_SCOPE=api://<client-id>/Tools.Access`; without it Azure issues a
+   Microsoft Graph token that the API rejects with 401. Leave `OIDC_AUDIENCE` unset: v2 tokens carry the client ID as `aud`.
 4. Route `tools.unitedwayalbanycounty.org` to tools port 4000 and
    `uwacwy.org` to the redirector port 4100, terminating TLS at ingress.
    Set `TOOLS_SITE_URL=https://tools.unitedwayalbanycounty.org` and

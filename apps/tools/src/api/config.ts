@@ -22,12 +22,16 @@ const envSchema = z.object({
   NG_ALLOWED_HOSTS: z.string().optional(),
   NODE_ENV: z.string().default('development'),
   OIDC_ADMIN_ROLES: csv,
+
+  /** Scope that makes the IdP issue an access token for this API (Azure AD). */
+  OIDC_API_SCOPE: z.string().optional(),
   OIDC_AUDIENCE: z.string().optional(),
   OIDC_CLIENT_ID: z.string().min(1).default('tools'),
   OIDC_EDITOR_ROLES: csv,
   OIDC_ISSUER: url.default('http://dex.localhost:5556/dex'),
   OIDC_JWKS_URL: z.url().optional(),
   OIDC_TRUSTED_ORIGINS: csv,
+
   TOOLS_ADMIN_EMAILS: csv,
   TOOLS_EDITOR_EMAILS: csv,
   TOOLS_PORT: z.coerce.number().int().positive().default(4000),
@@ -49,6 +53,8 @@ export interface AppConfig {
 export interface OidcConfig {
   /** Role/group claim values that grant admin. */
   adminRoles: string[];
+  /** Extra scope requested so the access token's audience is this API. */
+  apiScope: string | undefined;
   /** Expected `aud`. Azure AD uses the API's application ID URI. */
   audience: string;
   clientId: string;
@@ -97,6 +103,7 @@ export function loadConfig(
     ],
     oidc: {
       adminRoles: parsed.OIDC_ADMIN_ROLES,
+      apiScope: parsed.OIDC_API_SCOPE,
       audience: parsed.OIDC_AUDIENCE ?? parsed.OIDC_CLIENT_ID,
       clientId: parsed.OIDC_CLIENT_ID,
       editorRoles: parsed.OIDC_EDITOR_ROLES,

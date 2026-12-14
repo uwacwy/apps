@@ -96,7 +96,9 @@ export const apiPlugin: FastifyPluginAsyncZod<
       return {
         clientId: services.config.oidc.clientId,
         issuer: services.config.oidc.issuer,
-        scope: OIDC_SCOPE,
+        scope: [OIDC_SCOPE, services.config.oidc.apiScope]
+          .filter(Boolean)
+          .join(' '),
         ...services.urls.publicConfig,
       };
     },
