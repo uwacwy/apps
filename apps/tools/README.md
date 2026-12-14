@@ -157,7 +157,9 @@ none is provided, and are unique case-insensitively.
 `admin` manages every link; `editor` manages their own. Roles come from the
 `roles`/`groups` claims matched against `OIDC_ADMIN_ROLES` /
 `OIDC_EDITOR_ROLES`, or from the `TOOLS_ADMIN_EMAILS` / `TOOLS_EDITOR_EMAILS`
-allow-lists.
+allow-lists. Anyone else who signs in gets `OIDC_DEFAULT_ROLE` (`admin` or
+`editor`) if it is set, which suits tenants that cannot assign app roles to
+groups (that requires Entra ID P1); only the issuer's users can sign in.
 
 ## Production (Azure AD)
 
@@ -166,9 +168,10 @@ allow-lists.
    `/auth/silent-callback`.
 2. Define app roles `Tools.Admin` and `Tools.Editor`, assign them to groups.
 3. Set `OIDC_ISSUER=https://login.microsoftonline.com/<tenant>/v2.0`,
-   `OIDC_JWKS_URL` to its `keys` endpoint, `OIDC_CLIENT_ID`, optionally
-   `OIDC_AUDIENCE`, `OIDC_ADMIN_ROLES=Tools.Admin`,
-   `OIDC_EDITOR_ROLES=Tools.Editor`.
+   `OIDC_CLIENT_ID`, optionally `OIDC_AUDIENCE`,
+   `OIDC_ADMIN_ROLES=Tools.Admin`, `OIDC_EDITOR_ROLES=Tools.Editor`.
+   Signing keys come from the issuer's discovery document (`jwks_uri`);
+   set `OIDC_JWKS_URL` only to override it.
    Azure AD also needs an exposed API scope (App registration → Expose an
    API, application ID URI `api://<client-id>`, scope `Tools.Access`) and
    `accessTokenAcceptedVersion: 2` in the manifest. Set

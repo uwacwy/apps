@@ -33,7 +33,11 @@ export const forbidden = () =>
 export function createAuthGuards(deps: {
   oidc: Pick<
     OidcConfig,
-    'adminRoles' | 'editorRoles' | 'emailAdmins' | 'emailEditors'
+    | 'adminRoles'
+    | 'defaultRole'
+    | 'editorRoles'
+    | 'emailAdmins'
+    | 'emailEditors'
   >;
   verify: TokenVerifier;
 }): AuthGuards {
@@ -46,16 +50,15 @@ export function createAuthGuards(deps: {
     const match = /^Bearer\s+(\S+)$/i.exec(
       request.headers.authorization ?? '',
     );
-    if (!match?.[1]) throw unauthorized();
+    if (!match?.[1]) {
+      throw unauthorized();
+    }
     let identity: Identity;
     try {
       identity = await deps.verify(match[1]);
     } catch (error) {
       if (error instanceof InvalidTokenError) {
-        request.log.debug(
-          { reason: error.message },
-          'Bad token',
-        );
+        request.log.info({ reason: error.message }, 'Bad token');
         throw new HttpError(
           401,
           'Your session has expired. Sign in again.',
@@ -78,7 +81,9 @@ export function createAuthGuards(deps: {
   return {
     async requireRole(request) {
       const principal = await requireUser(request);
-      if (!principal.role) throw forbidden();
+      if (!principal.role) {
+        throw forbidden();
+      }
       return { ...principal, role: principal.role };
     },
     requireUser,

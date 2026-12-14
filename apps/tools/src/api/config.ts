@@ -1,3 +1,5 @@
+import type { Role } from '@tools/shared/auth';
+
 import { loadUrlsConfig, type UrlsConfig } from '@urls/server';
 import { existsSync } from 'node:fs';
 import * as z from 'zod';
@@ -27,6 +29,8 @@ const envSchema = z.object({
   OIDC_API_SCOPE: z.string().optional(),
   OIDC_AUDIENCE: z.string().optional(),
   OIDC_CLIENT_ID: z.string().min(1).default('tools'),
+  /** Role for any verified user without a role claim or listed email. */
+  OIDC_DEFAULT_ROLE: z.enum(['admin', 'editor']).optional(),
   OIDC_EDITOR_ROLES: csv,
   OIDC_ISSUER: url.default('http://dex.localhost:5556/dex'),
   OIDC_JWKS_URL: z.url().optional(),
@@ -58,12 +62,15 @@ export interface OidcConfig {
   /** Expected `aud`. Azure AD uses the API's application ID URI. */
   audience: string;
   clientId: string;
+  /** Role granted to every verified user (tenants without app roles). */
+  defaultRole: null | Role;
   editorRoles: string[];
   /** Lower-case emails granted admin without a role claim (dev). */
   emailAdmins: string[];
   emailEditors: string[];
   issuer: string;
-  jwksUrl: string;
+  /** Unset: discovered from the issuer's openid-configuration. */
+  jwksUrl: string | undefined;
   /** Extra origins the OIDC service worker may call (e.g. userinfo). */
   trustedOrigins: string[];
 }
@@ -106,6 +113,7 @@ export function loadConfig(
       apiScope: parsed.OIDC_API_SCOPE,
       audience: parsed.OIDC_AUDIENCE ?? parsed.OIDC_CLIENT_ID,
       clientId: parsed.OIDC_CLIENT_ID,
+      defaultRole: parsed.OIDC_DEFAULT_ROLE ?? null,
       editorRoles: parsed.OIDC_EDITOR_ROLES,
       emailAdmins: lower(
         parsed.TOOLS_ADMIN_EMAILS.length || production
@@ -118,8 +126,7 @@ export function loadConfig(
           : DEV_EDITOR_EMAILS,
       ),
       issuer: parsed.OIDC_ISSUER,
-      jwksUrl:
-        parsed.OIDC_JWKS_URL ?? `${parsed.OIDC_ISSUER}/keys`,
+      jwksUrl: parsed.OIDC_JWKS_URL,
       trustedOrigins: parsed.OIDC_TRUSTED_ORIGINS,
     },
     port: parsed.TOOLS_PORT,

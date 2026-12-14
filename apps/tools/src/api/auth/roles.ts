@@ -6,12 +6,17 @@ import type { Identity } from './token-verifier';
 /**
  * Admin and editor come from role/group claims (Azure AD app roles or
  * groups) and, for development, from email allow-lists. Admin wins.
+ * Otherwise every verified user gets `defaultRole`, if configured.
  */
 export function resolveRole(
   identity: Identity,
   oidc: Pick<
     OidcConfig,
-    'adminRoles' | 'editorRoles' | 'emailAdmins' | 'emailEditors'
+    | 'adminRoles'
+    | 'defaultRole'
+    | 'editorRoles'
+    | 'emailAdmins'
+    | 'emailEditors'
   >,
 ): null | Role {
   const has = (wanted: string[]) =>
@@ -29,5 +34,5 @@ export function resolveRole(
   ) {
     return 'editor';
   }
-  return null;
+  return oidc.defaultRole;
 }

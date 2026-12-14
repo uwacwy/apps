@@ -29,6 +29,12 @@ const claimsSchema = z.object({
 
 export type TokenVerifier = (token: string) => Promise<Identity>;
 
+const remoteJwks = (url: string) =>
+  createRemoteJWKSet(new URL(url), {
+    cooldownDuration: 30_000,
+    timeoutDuration: 5_000,
+  });
+
 /**
  * Verifies OIDC JWT access tokens (signature, issuer, audience,
  * expiry). Works with Dex (dev) and Azure AD (production).
@@ -36,16 +42,16 @@ export type TokenVerifier = (token: string) => Promise<Identity>;
 export function createTokenVerifier(options: {
   audience: string;
   issuer: string;
-  jwksUrl?: string;
+  /** Defaults to the `jwks_uri` from the issuer's discovery document. */
+  jwksUrl?: string | undefined;
   /** Override for tests; defaults to the remote JWKS. */
   keys?: JWTVerifyGetKey;
 }): TokenVerifier {
   const keys =
     options.keys ??
-    createRemoteJWKSet(
-      new URL(options.jwksUrl ?? `${options.issuer}/keys`),
-      { cooldownDuration: 30_000, timeoutDuration: 5_000 },
-    );
+    (options.jwksUrl
+      ? remoteJwks(options.jwksUrl)
+      : discoveredJwks(options.issuer));
 
   return async (token) => {
     let payload: unknown;
@@ -61,9 +67,10 @@ export function createTokenVerifier(options: {
         error instanceof errors.JOSEError &&
         !(error instanceof errors.JWKSTimeout)
       ) {
-        throw new InvalidTokenError(error.code, {
-          cause: error,
-        });
+        throw new InvalidTokenError(
+          `${error.code}: ${error.message}`,
+          { cause: error },
+        );
       }
       throw error;
     }
@@ -83,5 +90,35 @@ export function createTokenVerifier(options: {
       roles: [...(c.roles ?? []), ...(c.groups ?? [])],
       subject: c.sub,
     };
+  };
+}
+
+/**
+ * Resolves the JWKS from the issuer's discovery document. Dex serves keys at
+ * `<issuer>/keys`, but Azure AD uses `<tenant>/discovery/v2.0/keys`.
+ */
+function discoveredJwks(issuer: string): JWTVerifyGetKey {
+  let jwks: null | Promise<JWTVerifyGetKey> = null;
+  const discover = async () => {
+    const url = `${issuer}/.well-known/openid-configuration`;
+    const response = await fetch(url, {
+      signal: AbortSignal.timeout(5_000),
+    });
+    if (!response.ok) {
+      throw new Error(
+        `OIDC discovery failed: ${url} returned ${response.status}`,
+      );
+    }
+    const { jwks_uri } = z
+      .object({ jwks_uri: z.url() })
+      .parse(await response.json());
+    return remoteJwks(jwks_uri);
+  };
+  return async (header, token) => {
+    jwks ??= discover().catch((error: unknown) => {
+      jwks = null;
+      throw error;
+    });
+    return (await jwks)(header, token);
   };
 }
