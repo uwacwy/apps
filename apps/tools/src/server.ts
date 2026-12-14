@@ -89,10 +89,7 @@ const adminApp = buildApp();
 
 if (isMainModule(import.meta.url) || process.env['pm_id']) {
   void (async () => {
-    const publicConfig = loadRedirectConfig({
-      ...process.env,
-      PORT: process.env['PUBLIC_PORT'] ?? '4101',
-    });
+    const publicConfig = loadRedirectConfig(process.env);
     const { close } = await startServers(
       adminApp,
       config.port,
@@ -119,13 +116,10 @@ if (isMainModule(import.meta.url) || process.env['pm_id']) {
 
 /**
  * `ng serve` only mounts `reqHandler` on the dev-server port, so the public
- * redirector gets its own listener on PUBLIC_PORT.
+ * redirector gets its own listener on REDIRECTOR_HTTP_PORT.
  */
 function startDevRedirector() {
-  const publicConfig = loadRedirectConfig({
-    ...process.env,
-    PORT: process.env['PUBLIC_PORT'] ?? '4101',
-  });
+  const publicConfig = loadRedirectConfig(process.env);
   void (async () => {
     const publicApp = await createRedirectApp(publicConfig);
     await publicApp.listen({

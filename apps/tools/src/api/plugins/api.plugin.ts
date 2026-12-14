@@ -92,13 +92,7 @@ export const apiPlugin: FastifyPluginAsyncZod<
     '/auth/config',
     { schema: { response: { 200: authConfigSchema } } },
     (_request, reply) => {
-      // Dev config (ports, short host) changes often; don't let browsers pin it.
-      void reply.header(
-        'cache-control',
-        services.config.production
-          ? 'public, max-age=300'
-          : 'no-cache',
-      );
+      void reply.header('cache-control', 'public, max-age=300');
       return {
         clientId: services.config.oidc.clientId,
         issuer: services.config.oidc.issuer,

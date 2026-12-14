@@ -6,7 +6,7 @@ const publicHost =
     .map((host) => host.trim())
     .find(Boolean) ??
   new URL(
-    process.env.SHORT_BASE_URL ?? 'http://s.localhost:4101',
+    process.env.REDIRECTOR_SITE_URL ?? 'http://s.localhost:4100',
   ).hostname;
 
 function check(port, path, host) {
@@ -30,8 +30,16 @@ function check(port, path, host) {
 
 try {
   await Promise.all([
-    check(process.env.PORT, '/api/health', 'localhost'),
-    check(process.env.PUBLIC_PORT, '/health', publicHost),
+    check(
+      process.env.TOOLS_PORT ?? 4000,
+      '/api/health',
+      'localhost',
+    ),
+    check(
+      process.env.REDIRECTOR_HTTP_PORT ?? 4100,
+      '/health',
+      publicHost,
+    ),
   ]);
 } catch (error) {
   console.error(error);

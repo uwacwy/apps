@@ -217,7 +217,7 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "port": 4100,
+            "port": 4000,
             "host": "localhost"
           },
           "configurations": {

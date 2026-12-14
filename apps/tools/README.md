@@ -7,10 +7,10 @@ a **URL shortener** with trackable QR codes.
 - Public redirector: `s.uwacwy.org/:slug` and `s.uwacwy.org/qr/:slug`, served
   by a separate Fastify app/listener in the same tools process and container.
   It shares the URLs database, but not admin routes, Angular handling, or OIDC.
-  Only hosts in `SHORT_HOSTS` reach its public routes; it has no admin API.
+  Only hosts in `SHORT_HOSTS` (default: the host of `REDIRECTOR_SITE_URL`) reach its public routes; it has no admin API.
 - QR images: `/:slug.qr.svg|png` on the short host and
   `/api/qr/:slug.qr.svg|png` on the admin host. Codes encode
-  `SHORT_BASE_URL/qr/:slug` so scans are counted separately from clicks.
+  `REDIRECTOR_SITE_URL/qr/:slug` so scans are counted separately from clicks.
   Query params: `fg`, `bg` (hex), `ecc` (L/M/Q/H), `margin` (0–16 modules),
   `size` (128–2048), `dl=1`. Defaults are black on white, ECC M, 4-module quiet
   zone. A smaller quiet zone can make the code harder to scan. QR parameters
@@ -28,28 +28,36 @@ OIDC/session plumbing, and narrow client/server integration points.
 docker compose up -d --wait dex tools-postgres
 cp apps/tools/.env.example apps/tools/.env   # optional; defaults match
 npx ng build tools
-npm run serve:ssr:tools   # admin :4100 and public :4101
+npm run serve:ssr:tools   # admin :4000 and redirector :4100
 ```
 
 Tools reads only `apps/tools/.env`, never the repository-root `.env`, which
 belongs to donate (its `DATABASE_URL` and `OIDC_CLIENT_ID` would point tools at
 the wrong database and sign-in client).
 
-The host loads one runtime environment for both apps. `PORT` controls admin,
-`PUBLIC_PORT` controls the redirector, and they must differ. `SHORT_BASE_URL`
-is the externally visible public origin, not the internal container address.
-Update existing local admin environment files from port 4100 to 4101.
+The host loads one runtime environment for both apps.
 
-For Angular live reload, `ng serve tools` serves admin on :4100 through the CLI
-request handler and starts the redirector on :4101 (`PUBLIC_PORT`) in the same process. Set `NG_DEV_REDIRECTOR=0` to skip it. The portable
-standalone entry uses `PORT` (default 4101) and explicit environment variables;
+| Variable               | Default                   | Purpose                                                                |
+| ---------------------- | ------------------------- | ---------------------------------------------------------------------- |
+| `TOOLS_PORT`           | `4000`                    | Admin/tools site listener                                              |
+| `TOOLS_SITE_URL`       | _unset_                   | Public origin of the tools site; its host is added to allowed hosts    |
+| `REDIRECTOR_HTTP_PORT` | `4100`                    | Public redirector listener (must differ from `TOOLS_PORT`)             |
+| `REDIRECTOR_SITE_URL`  | `http://s.localhost:4100` | Externally visible redirector origin, used in short links and QR codes |
+
+Alias them behind a reverse proxy, e.g. `:4000` → `https://tools.unitedwayalbanycounty.org`
+and `:4100` → `https://uwacwy.org`.
+
+For Angular live reload, `ng serve tools` serves admin on `:4000` through the CLI
+request handler and starts the redirector on `:4100` in the same process. Set
+`NG_DEV_REDIRECTOR=0` to skip it. The portable standalone redirector entry uses
+`REDIRECTOR_HTTP_PORT` (default 4100) and explicit environment variables;
 it does not load the admin environment file or run migrations.
 
 Admin migrations run on boot outside production; otherwise use
 `npm run db:migrate:tools` with `DATABASE_URL` set in the command environment.
 Sign in with `admin@example.org` (admin) or
 `editor@example.org` (editor), password `password`. Browse
-`http://s.localhost:4101/<slug>` to exercise the redirector.
+`http://s.localhost:4100/<slug>` to exercise the redirector.
 
 For containers, the single entry initializes admin-owned migrations, checks
 public schema readiness, then starts both listeners. Startup failure closes
@@ -59,18 +67,84 @@ both apps; SIGTERM/SIGINT closes both listeners and pools.
 docker compose --profile app up -d --build --wait tools
 ```
 
-The tools image exposes admin **8080** and public **8181**; Compose maps them
-to local 4100/4101. Its health check probes both apps, supplying an allowed
-Host header for public `/health`. The Docker image defaults to migrations on
-boot. For multiple replicas, designate one migration/pruning owner and keep
-rolling schema changes backward-compatible with still-running containers.
+The tools image exposes the site on **4000** and the redirector on **4100**;
+the repository `compose.yml` publishes the same ports locally. Its health check
+probes both apps, supplying an allowed Host header for the redirector's
+`/health`. The Docker image defaults to migrations on boot. For multiple
+replicas, designate one migration/pruning owner and keep rolling schema changes
+backward-compatible with still-running containers.
 
-The same image can be published to GHCR and configured entirely at runtime:
-route the admin hostname to container port 8080 and the short hostname to
-8181, preserving the Host header. Keep both ports on the reverse proxy's
-private network in production. No Angular environment replacement or
-Docker-specific frontend build is needed; OIDC/public configuration already
-comes from the server. Do not bake deployment secrets into browser bundles.
+### Published image
+
+Pushing a tag matching `v*` (e.g. `v1.2.3`) runs
+[`.github/workflows/tools-image.yml`](../../.github/workflows/tools-image.yml),
+which builds `apps/tools/Dockerfile` and pushes `ghcr.io/uwacwy/tools` with
+`1.2.3`, `1.2` and `latest` tags. The image is configured entirely at runtime;
+route the site hostname to port 4000 and the redirector hostname to 4100,
+preserving the Host header. Keep both ports on the reverse proxy's private
+network in production. No Angular environment replacement or Docker-specific
+frontend build is needed; OIDC/public configuration already comes from the
+server. Do not bake deployment secrets into browser bundles.
+
+### Docker Compose quick start
+
+Local trial with the dev identity provider (from the repository root; builds
+the image from source):
+
+```sh
+docker compose up -d --wait dex tools-postgres
+docker compose --profile app up -d --build --wait tools
+# site: http://localhost:4000   redirector: http://s.localhost:4100/<slug>
+# sign in with admin@example.org / password
+```
+
+Production-style stack using the published image (save as `compose.yml`; set
+the values in a `.env` file beside it):
+
+```yaml
+services:
+  tools-postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: tools
+      POSTGRES_PASSWORD: ${TOOLS_DB_PASSWORD:?set TOOLS_DB_PASSWORD}
+      POSTGRES_DB: tools
+    volumes:
+      - tools-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U tools -d tools']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  tools:
+    image: ghcr.io/uwacwy/tools:latest
+    depends_on:
+      tools-postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://tools:${TOOLS_DB_PASSWORD}@tools-postgres:5432/tools
+      TOOLS_PORT: 4000
+      TOOLS_SITE_URL: https://tools.unitedwayalbanycounty.org
+      REDIRECTOR_HTTP_PORT: 4100
+      REDIRECTOR_SITE_URL: https://uwacwy.org
+      TRUST_PROXY: 'true' # only behind a trusted reverse proxy
+      OIDC_ISSUER: ${OIDC_ISSUER:?set OIDC_ISSUER}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:?set OIDC_CLIENT_ID}
+      OIDC_ADMIN_ROLES: Tools.Admin
+      OIDC_EDITOR_ROLES: Tools.Editor
+    ports:
+      - '4000:4000' # -> https://tools.unitedwayalbanycounty.org
+      - '4100:4100' # -> https://uwacwy.org
+    restart: unless-stopped
+
+volumes:
+  tools-postgres-data:
+```
+
+```sh
+docker compose up -d --wait
+```
 
 This couples release and process lifetime while retaining portable server
 views. Stopping/crashing the tools process now stops both listeners.
@@ -95,12 +169,12 @@ allow-lists.
    `OIDC_JWKS_URL` to its `keys` endpoint, `OIDC_CLIENT_ID`, optionally
    `OIDC_AUDIENCE`, `OIDC_ADMIN_ROLES=Tools.Admin`,
    `OIDC_EDITOR_ROLES=Tools.Editor`.
-4. Route `tools.unitedwayalbanycounty.org` to tools port 8080 and
-   `s.uwacwy.org` to tools port 8181, terminating TLS at ingress.
-   Set `SHORT_BASE_URL=https://s.uwacwy.org` and `SHORT_HOSTS=s.uwacwy.org`
-   consistently. Set `TRUST_PROXY=true` only behind a trusted proxy.
-   For the apex domain use `SHORT_BASE_URL=https://uwacwy.org` and
-   `SHORT_HOSTS=uwacwy.org`.
+4. Route `tools.unitedwayalbanycounty.org` to tools port 4000 and
+   `uwacwy.org` to the redirector port 4100, terminating TLS at ingress.
+   Set `TOOLS_SITE_URL=https://tools.unitedwayalbanycounty.org` and
+   `REDIRECTOR_SITE_URL=https://uwacwy.org` (the redirector answers for that
+   host unless `SHORT_HOSTS` overrides it). Set `TRUST_PROXY=true` only behind
+   a trusted proxy.
 5. On the redirector, set `URL_SHORTENER_ROOT_REDIRECT` (e.g. `https://www.unitedwayalbanycounty.org`)
    so the short host's `/` redirects there; unset, `/` returns 404.
 6. Point the container at the URLs Postgres (`DATABASE_URL`), separate

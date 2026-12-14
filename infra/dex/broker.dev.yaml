@@ -21,7 +21,6 @@ web:
     - http://localhost:4200
     - http://localhost:4000
     # tools app (ng serve / serve:ssr:tools) and its Playwright port
-    - http://localhost:4100
     - http://localhost:4400
     # Playwright (apps/donate/playwright.config.mjs)
     - http://localhost:4300
@@ -53,8 +52,8 @@ staticClients:
     name: Tools
     public: true
     redirectURIs:
-      - http://localhost:4100/auth/callback
-      - http://localhost:4100/auth/silent-callback
+      - http://localhost:4000/auth/callback
+      - http://localhost:4000/auth/silent-callback
       - http://localhost:4400/auth/callback
 
 # "Local connector": platform administrators for development.

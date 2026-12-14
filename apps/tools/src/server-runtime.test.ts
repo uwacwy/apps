@@ -41,7 +41,7 @@ describe('tools server lifecycle', () => {
     const runtime = await startServers(
       adminApp,
       8080,
-      loadRedirectConfig({ PORT: '8181' }),
+      loadRedirectConfig({ REDIRECTOR_HTTP_PORT: '8181' }),
     );
     try {
       expect(events).toEqual(['migrations', 'public readiness']);
@@ -73,7 +73,7 @@ describe('tools server lifecycle', () => {
       startServers(
         adminApp,
         0,
-        loadRedirectConfig({ PORT: '8181' }),
+        loadRedirectConfig({ REDIRECTOR_HTTP_PORT: '8181' }),
       ),
     ).rejects.toThrow('Port in use');
     expect(adminApp.server.listening).toBe(false);
@@ -92,7 +92,7 @@ describe('tools server lifecycle', () => {
       startServers(
         adminApp,
         8080,
-        loadRedirectConfig({ PORT: '8181' }),
+        loadRedirectConfig({ REDIRECTOR_HTTP_PORT: '8181' }),
       ),
     ).rejects.toThrow('Migration failed');
     expect(createRedirectApp).not.toHaveBeenCalled();

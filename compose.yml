@@ -96,7 +96,7 @@ services:
       DEX_GRPC_ADDR: dex:5557
       SMTP_URL: smtp://mailpit:1025
     ports:
-      - '4000:4000'
+      - '${DONATE_PORT:-4200}:4000'
     volumes:
       - app-data:/data
     depends_on:
@@ -109,20 +109,20 @@ services:
       context: .
       dockerfile: apps/tools/Dockerfile
     environment:
-      PORT: 8080
-      PUBLIC_PORT: 8181
+      TOOLS_PORT: 4000
+      TOOLS_SITE_URL: ${TOOLS_SITE_URL:-http://localhost:4000}
+      REDIRECTOR_HTTP_PORT: 4100
       DATABASE_URL: postgres://tools:tools@tools-postgres:5432/tools
       DB_MIGRATE_ON_BOOT: 'true'
       NG_ALLOWED_HOSTS: localhost
       OIDC_ISSUER: http://dex.localhost:5556/dex
       OIDC_CLIENT_ID: tools
       TOOLS_ADMIN_EMAILS: ${TOOLS_ADMIN_EMAILS:-admin@example.org}
-      SHORT_HOSTS: s.localhost
-      SHORT_BASE_URL: http://s.localhost:4101
+      REDIRECTOR_SITE_URL: ${REDIRECTOR_SITE_URL:-http://s.localhost:4100}
       URL_SHORTENER_ROOT_REDIRECT: ${URL_SHORTENER_ROOT_REDIRECT:-}
     ports:
-      - '4100:8080'
-      - '4101:8181'
+      - '4000:4000'
+      - '4100:4100'
     depends_on:
       tools-postgres:
         condition: service_healthy

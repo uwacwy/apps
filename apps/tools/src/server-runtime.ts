@@ -28,7 +28,9 @@ export async function startServers(
   };
   try {
     if (adminPort === publicConfig.port) {
-      throw new Error('PORT and PUBLIC_PORT must be different');
+      throw new Error(
+        'TOOLS_PORT and REDIRECTOR_HTTP_PORT must be different',
+      );
     }
     // Admin initialization owns migrations; public schema checks must follow it.
     await adminApp.ready();

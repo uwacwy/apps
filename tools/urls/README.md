@@ -41,8 +41,8 @@ schema provisioning is the caller's responsibility.
 The standalone Node build resolves local aliases and externalizes package
 dependencies, including native `sharp` and `pg`, for the runtime container.
 No Angular bootstrap is built into that entry. Production public hostnames
-remain unchanged; local admin/public ports are 4100/4101, container ports
-8080/8181. Both server views ship in the same tools image.
+remain unchanged; tools/redirector ports default to 4000/4100 locally and
+in containers (`TOOLS_PORT`, `REDIRECTOR_HTTP_PORT`). Both server views ship in the same tools image.
 
 Migrations and Drizzle metadata live in `server-shared/db/migrations` and
 must retain their original identities and contents. Independent deployments

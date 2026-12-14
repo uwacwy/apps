@@ -44,7 +44,7 @@ describe.skipIf(!databaseUrl)(
         ),
       ),
       NODE_ENV: 'test',
-      SHORT_BASE_URL: 'https://s.example.org',
+      REDIRECTOR_SITE_URL: 'https://s.example.org',
     };
     const publicRequest = (url: string) => {
       if (!publicApp) {
@@ -232,7 +232,7 @@ describe.skipIf(!databaseUrl)(
       publicApp = await createRedirectApp(
         loadRedirectConfig({
           DATABASE_URL: databaseUrl,
-          SHORT_BASE_URL: env.SHORT_BASE_URL,
+          REDIRECTOR_SITE_URL: env.REDIRECTOR_SITE_URL,
         }),
       );
       expect(

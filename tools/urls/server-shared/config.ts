@@ -8,10 +8,10 @@ export const urlsEnvironmentSchema = z.object({
   DATABASE_URL: z
     .string()
     .default('postgres://tools:tools@localhost:5433/tools'),
-  SHORT_BASE_URL: z
+  REDIRECTOR_SITE_URL: z
     .url()
     .transform((value) => value.replace(/\/+$/, ''))
-    .default('http://s.localhost:4101'),
+    .default('http://s.localhost:4100'),
   SHORT_HOSTS: z.string().default(''),
 });
 
@@ -23,10 +23,10 @@ export function publicSettings(
     .filter(Boolean);
   return {
     databaseUrl: env.DATABASE_URL,
-    shortBaseUrl: env.SHORT_BASE_URL,
+    shortBaseUrl: env.REDIRECTOR_SITE_URL,
     shortHosts: (hosts.length
       ? hosts
-      : [new URL(env.SHORT_BASE_URL).hostname]
+      : [new URL(env.REDIRECTOR_SITE_URL).hostname]
     ).map((host) => host.toLowerCase()),
   };
 }

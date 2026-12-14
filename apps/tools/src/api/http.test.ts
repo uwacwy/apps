@@ -25,7 +25,7 @@ async function setup() {
   const config = loadConfig({
     DB_MIGRATE_ON_BOOT: 'false',
     NODE_ENV: 'test',
-    SHORT_BASE_URL: 'https://s.example.org',
+    REDIRECTOR_SITE_URL: 'https://s.example.org',
   });
   const services = await createServices(config, app.log);
   app.addHook('onClose', () => services.urls.close());

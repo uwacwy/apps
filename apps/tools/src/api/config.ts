@@ -27,9 +27,11 @@ const envSchema = z.object({
   OIDC_EDITOR_ROLES: csv,
   OIDC_ISSUER: url.default('http://dex.localhost:5556/dex'),
   OIDC_JWKS_URL: z.url().optional(),
-  PORT: z.coerce.number().int().positive().default(4100),
   TOOLS_ADMIN_EMAILS: csv,
   TOOLS_EDITOR_EMAILS: csv,
+  TOOLS_PORT: z.coerce.number().int().positive().default(4000),
+  /** Public origin of the tools site; its host is always allowed. */
+  TOOLS_SITE_URL: z.url().optional(),
   /** Trust X-Forwarded-* from a reverse proxy (rate limiting, scheme). */
   TRUST_PROXY: booleanString.optional(),
 });
@@ -81,10 +83,15 @@ export function loadConfig(
     list.map((e) => e.toLowerCase());
 
   return {
-    allowedHosts: (parsed.NG_ALLOWED_HOSTS ?? '')
-      .split(',')
-      .map((h) => h.trim())
-      .filter(Boolean),
+    allowedHosts: [
+      ...(parsed.NG_ALLOWED_HOSTS ?? '')
+        .split(',')
+        .map((h) => h.trim())
+        .filter(Boolean),
+      ...(parsed.TOOLS_SITE_URL
+        ? [new URL(parsed.TOOLS_SITE_URL).hostname]
+        : []),
+    ],
     oidc: {
       adminRoles: parsed.OIDC_ADMIN_ROLES,
       audience: parsed.OIDC_AUDIENCE ?? parsed.OIDC_CLIENT_ID,
@@ -104,7 +111,7 @@ export function loadConfig(
       jwksUrl:
         parsed.OIDC_JWKS_URL ?? `${parsed.OIDC_ISSUER}/keys`,
     },
-    port: parsed.PORT,
+    port: parsed.TOOLS_PORT,
     production,
     trustProxy: parsed.TRUST_PROXY ?? false,
     urls: loadUrlsConfig(env),
